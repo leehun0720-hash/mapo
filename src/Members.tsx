@@ -3,8 +3,8 @@ import records from './records.json'
 import { stages, type Entry } from './content'
 import { useBills } from './Notifications'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
-import { Search, ChevronRight, ChevronLeft, X } from 'lucide-react'
+import { useState } from 'react'
+import { Search, ChevronRight, X } from 'lucide-react'
 import { areas, district, data, standingCommittees } from './model'
 import { matchMember, orderMembers } from './logic'
 import { Ext } from './Shell'
@@ -290,39 +290,6 @@ export function Members({
   )
 }
 
-export function MemberRibbon() {
-  const rail = useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useState({start:true,end:false})
-  function sync() {
-    const el=rail.current
-    if(el) setPosition({start:el.scrollLeft <= 2,end:el.scrollLeft + el.clientWidth >= el.scrollWidth - 2})
-  }
-  function move(direction:number) {
-    const el=rail.current
-    if(el) el.scrollBy({left: direction * Math.max(112,el.clientWidth - 112),behavior:'auto'})
-    sync()
-  }
-  return (
-    <section className="wrap memberRibbon" aria-labelledby="home-members-title">
-      <div className="row"><div><p className="ribbonKicker">제10대 마포구의회</p><h2 id="home-members-title">의원 홈페이지 안내</h2></div>
-        <div className="ribbonActions">
-          <button type="button" aria-label="이전 의원 사진" aria-controls="home-member-rail" disabled={position.start} onClick={()=>move(-1)}><ChevronLeft size={19}/></button>
-          <button type="button" aria-label="다음 의원 사진" aria-controls="home-member-rail" disabled={position.end} onClick={()=>move(1)}><ChevronRight size={19}/></button>
-          <Link className="more" href="/member/active?mode=name">전체 19명 <ChevronRight size={16} /></Link>
-        </div></div>
-      <p className="ribbonHint">의원 사진을 선택하면 약력, 의정활동과 공식 의원 홈페이지를 확인할 수 있습니다.</p>
-      <div ref={rail} onScroll={sync} id="home-member-rail" className="memberRail" tabIndex={0} aria-label="의장 및 현역의원 19명">
-        {orderMembers(data.members).map(m => (
-          <Link className="faceTile" key={m.id} href={'/member/' + m.id}>
-            <img src={'/images/members/member-' + m.id + '.jpg'} width={78} height={93} alt={m.name + ' 의원'} />
-            <strong>{m.name}</strong><small>{m.role === '의장' ? '의장 · ' : ''}{m.district}</small>
-            <small>{m.party}</small>
-          </Link>
-        ))}
-      </div>
-    </section>
-  )
-}
 export function CommitteeDirectory() {
   return <section className="committeeDirectory">
     <h2>제10대 상임위원회 구성</h2>

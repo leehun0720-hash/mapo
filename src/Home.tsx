@@ -23,7 +23,6 @@ import { Banners } from './Banners'
 import { Neighborhood } from './District'
 import { Stats, BillNumbers } from './Stats'
 import Agenda, { Week } from './Agenda'
-import { MemberRibbon } from './Members'
 import { data, newsRows, newsPaths, newsTabs, videos, videoLinks } from './model'
 
 import { Ext } from './Shell'
@@ -136,7 +135,6 @@ export function Gallery() {
 export default function Home({ posts, design }: { posts: Entry[]; design: Theme }) {
   return (
     <>
-      <MemberRibbon />
       <div className="feature">
         {design === 'a' && (
           <h1>
