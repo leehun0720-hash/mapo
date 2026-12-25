@@ -1,0 +1,486 @@
+textarea {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+footer {
+  padding-bottom: 96px;
+}
+.askGuide,
+.chatTop,
+.chatTop button,
+.question,
+.manage h2,
+.manage nav,
+.manage nav button,
+.adminBar a,
+.adminBar button,
+.manage .toggle,
+.popup button,
+.adminTitle a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.askGuide {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: 24px;
+  color: white;
+  z-index: 9;
+  background: var(--brand);
+  box-shadow: 0 3px 22px #06163330;
+  border: 1px solid #ffffff70;
+  font-weight: 650;
+  padding: 14px 20px;
+  border-radius: 32px;
+}
+.askGuide:hover {
+  background: var(--strong);
+  color: white;
+}
+.askGuide svg {
+  width: 21px;
+}
+.guide {
+  position: fixed;
+  inset: auto 22px 22px auto;
+  margin: 0;
+  width: min(460px, 95%);
+  overflow: hidden;
+  box-shadow: 0 14px 48px #0616333d;
+  background: var(--pale);
+}
+.guide::backdrop {
+  background: #06163323;
+}
+.chat {
+  height: min(700px, 90dvh);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+.chatTop,
+.adminBar {
+  background: var(--night);
+  color: white;
+}
+.chatTop {
+  padding: 19px 21px;
+  gap: 12px;
+}
+.chatTop img {
+  border-radius: 50%;
+  background: #fff;
+  padding: 3px;
+}
+.chatTop h2 {
+  font-size: 20px;
+  color: white;
+  letter-spacing: -0.03em;
+}
+.chatTop small {
+  font-size: 14px;
+  color: var(--soft);
+}
+.chatTop button {
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: white;
+}
+.chatTop button:first-of-type {
+  margin-left: auto;
+  border: 1px solid #ffffff60;
+  border-radius: 32px;
+  font-size: 14px;
+  padding: 4px 13px;
+}
+.chatTop button:hover {
+  background: #ffffff24;
+  border-radius: 24px;
+}
+.noticeAI {
+  padding: 10px 17px;
+  color: var(--strong);
+  background: var(--mist);
+  font-size: 14px;
+  text-align: center;
+}
+.chatLog {
+  overflow-y: auto;
+  padding: 19px;
+  overscroll-behavior: contain;
+}
+.chatLog p {
+  margin: 9px 0 23px;
+  color: var(--gray);
+}
+.question,
+.incoming,
+.outgoing {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: white;
+  border-radius: 18px;
+  width: fit-content;
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.question {
+  width: 100%;
+  text-align: left;
+  border-radius: 13px;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 15px;
+}
+.question svg {
+  margin-left: auto;
+  color: var(--brand);
+}
+.question:hover {
+  border-color: var(--brand);
+}
+.incoming,
+.outgoing {
+  max-width: 91%;
+  border-bottom-left-radius: 4px;
+}
+.outgoing {
+  background: var(--brand);
+  border: 0;
+  color: white;
+  margin: 12px 0 18px auto;
+  border-radius: 18px 18px 4px 18px;
+}
+.chatLog small,
+.chat form small {
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 500;
+}
+.chat form {
+  background: white;
+  border-top: 1px solid var(--edge);
+  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+.chat form small:last-child {
+  text-align: right;
+}
+.chat textarea {
+  background: white;
+  resize: none;
+  border-radius: 17px;
+  border: 1px solid var(--brand);
+  padding: 12px;
+  min-width: 0;
+  line-height: 1.45;
+}
+.chat form button {
+  border-radius: 17px;
+  padding: 14px 19px;
+}
+.publication {
+  max-width: 820px;
+  margin: 22px auto 48px;
+}
+.publication img {
+  max-height: 53dvh;
+  margin: 15px auto;
+  object-fit: contain;
+}
+.publication p {
+  white-space: pre-wrap;
+  margin-block: 18px;
+}
+.publication a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.popup {
+  padding: 8px 22px;
+  width: min(520px, 94%);
+}
+.popup > .row {
+  border-block: 1px solid var(--line);
+}
+.popup button {
+  min-height: 48px;
+  min-width: 44px;
+  justify-content: center;
+}
+.popup .publication {
+  margin-bottom: 24px;
+}
+.manage {
+  min-height: 100dvh;
+  background: var(--pale);
+  padding-bottom: 90px;
+}
+.manage .wrap {
+  max-width: 1050px;
+}
+.adminBar a,
+.adminBar button {
+  height: 70px;
+  font-weight: 700;
+  font-size: 20px;
+}
+.adminBar a:hover,
+.adminBar button:hover {
+  color: var(--highlight);
+}
+.adminBar button,
+.adminBar small {
+  font-weight: 500;
+  font-size: 15px;
+}
+.adminBar small {
+  color: var(--highlight);
+}
+.adminTitle {
+  padding: 36px 0 22px;
+}
+.adminTitle h1 {
+  font-size: 32px;
+}
+.manage nav {
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+}
+.manage nav button {
+  font-weight: 640;
+  min-height: 50px;
+  border-bottom: 3px solid transparent;
+}
+.manage nav button[aria-pressed='true'] {
+  color: var(--brand);
+  border-color: currentColor;
+}
+.adminBox {
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  padding: 30px;
+  background: white;
+  min-width: 0;
+}
+.adminBox.signIn {
+  width: min(410px, 92%);
+  margin: 11vh auto;
+  text-align: center;
+  box-shadow: 0 18px 40px #06163309;
+}
+.signIn h1 {
+  font-size: 25px;
+  margin-top: 14px;
+}
+.signIn label {
+  text-align: left;
+}
+.signIn .primary {
+  width: 100%;
+}
+.signIn a {
+  font-size: 15px;
+  color: var(--gray);
+}
+.manage h2 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+.manage label {
+  display: block;
+  font-weight: 640;
+  margin-top: 20px;
+}
+.manage :is(input:not([type='checkbox']), textarea, select) {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  margin-top: 7px;
+  font-weight: 410;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.manage input[type='checkbox'] {
+  width: 21px;
+  height: 21px;
+}
+.manage input[type='file'] {
+  font-size: 14px;
+}
+.manage .primary,
+.adminBox > .secondary {
+  margin-top: 20px;
+}
+.manage .actions .primary {
+  margin-top: 0;
+}
+.manage p,
+.serviceLine {
+  font-size: 15px;
+  color: var(--gray);
+  margin: 7px 0 12px;
+}
+.serviceLine {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 17px 0 5px;
+}
+.manage .feedback {
+  margin: 0 0 12px;
+  font-weight: 650;
+  color: var(--brand);
+  min-height: 24px;
+}
+.signIn .feedback {
+  margin: 14px 0;
+}
+.editGrid,
+.period {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+  align-items: start;
+}
+.period {
+  gap: 10px;
+}
+.period label {
+  min-width: 0;
+}
+.manage hr {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  margin: 28px 0;
+}
+.manage article {
+  border-top: 1px solid var(--line);
+  margin-top: 17px;
+  padding-top: 16px;
+}
+.manage article h3 {
+  margin: 6px 0;
+}
+.manage summary {
+  padding-block: 10px;
+}
+@media (max-width: 820px) {
+  .editGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adminBox {
+    padding: 20px;
+  }
+  .adminTitle {
+    padding-block: 22px;
+  }
+  .adminTitle h1 {
+    font-size: 25px;
+  }
+  .manage h2 {
+    font-size: 20px;
+  }
+  .manage nav {
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .manage nav button {
+    gap: 5px;
+    font-size: 15px;
+  }
+  .adminBar a {
+    font-size: 18px;
+  }
+  .adminBar button {
+    font-size: 15px;
+  }
+  .adminBar small {
+    font-size: 13px;
+  }
+  .serviceLine {
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .askGuide {
+    right: 13px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 14px;
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  .guide {
+    margin: auto;
+    inset: 0;
+    width: calc(100% - 16px);
+    max-width: 100%;
+    max-height: 98dvh;
+  }
+  .chat {
+    height: 94dvh;
+    max-height: 730px;
+  }
+  .chatTop {
+    padding: 12px;
+    gap: 6px;
+  }
+  .chatTop h2 {
+    font-size: 17px;
+  }
+  .chatTop small {
+    font-size: 12px;
+  }
+  .chatTop button:first-of-type {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .chatLog {
+    padding: 13px;
+  }
+  .chat form {
+    padding: 12px;
+  }
+  .noticeAI {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .adminBox {
+    padding: 16px;
+  }
+  .period {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (max-width: 365px) {
+  .chatTop img,
+  .manage nav svg,
+  .adminBar small {
+    display: none;
+  }
+  .manage .secondary {
+    padding: 9px;
+  }
+  .chatTop {
+    gap: 4px;
+  }
+  .chat form small {
+    font-size: 12px;
+  }
+}

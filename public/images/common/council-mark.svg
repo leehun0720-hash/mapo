@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-51 -53 102 98" fill="#fff" stroke="#183968" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round">
+  <title>의회</title>
+  <defs>
+    <g id="petal">
+      <path d="M-13-17 -21-27 Q-24-33-17-35 Q-17-42-9-42 Q-6-43-5-47 Q0-55 5-47 Q6-43 9-42 Q17-42 17-35 Q24-33 21-27 L13-17Z"/>
+      <path d="M-15-29 -11-24 M-9-34 -6-27 M0-40V-30 M9-34 6-27 M15-29 11-24" stroke-width="3.1"/>
+    </g>
+  </defs>
+  <use href="#petal"/>
+  <use href="#petal" transform="rotate(72)"/>
+  <use href="#petal" transform="rotate(144)"/>
+  <use href="#petal" transform="rotate(216)"/>
+  <use href="#petal" transform="rotate(288)"/>
+  <circle r="23.8" stroke-width="3.1"/>
+  <g fill="none" stroke-width="3.35">
+    <circle cx="-11.3" cy="-3.65" r="4.3"/>
+    <path d="M-17 6H-5 M-1.8-10V10 M7.5-10V-8 M2.5-6.6H12.4 M7.5 3.4V6.8 M2 7H13 M16-9V9"/>
+    <ellipse cx="7.5" cy="-.7" rx="4" ry="3.35" stroke-width="2.9"/>
+  </g>
+</svg>

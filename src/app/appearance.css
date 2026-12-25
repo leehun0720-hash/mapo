@@ -1,0 +1,416 @@
+/* Color and layout are independent preferences. Navy uses the defaults in style.css. */
+[data-palette] {
+  --accent: var(--brand);
+  --contrast: white;
+  --flare: var(--chart);
+  --photo-shade: 12, 27, 52;
+  color: var(--ink);
+  accent-color: var(--brand);
+}
+[data-palette='blue'] {
+  --heading: #101f3b;
+  --brand: #1159ce;
+  --strong: #0b45ac;
+  --night: #092358;
+  --panel: #123776;
+  --mist: #e6f0ff;
+  --pale: #f4f8ff;
+  --soft: #d6e7ff;
+  --line: #d8e4f8;
+  --edge: #b9ceec;
+  --district: #c2dcff;
+  --district-light: #daeaff;
+  --district-dark: #92c1ff;
+  --chart: #83bcff;
+  --highlight: #bedfff;
+  --photo-shade: 9, 35, 88;
+}
+[data-palette='yellow'] {
+  --heading: #2e2411;
+  --ink: #352b18;
+  --gray: #615847;
+  --muted: #746548;
+  --brand: #805000;
+  --accent: #ffcf2e;
+  --contrast: #302208;
+  --strong: #654100;
+  --night: #30250e;
+  --panel: #483818;
+  --mist: #fff4c4;
+  --pale: #fffbec;
+  --soft: #ffec9d;
+  --line: #eee5c7;
+  --edge: #dbca98;
+  --district: #ffe690;
+  --district-light: #fff3c5;
+  --district-dark: #ffcf41;
+  --chart: #ffc928;
+  --highlight: #ffdf73;
+  --photo-shade: 48, 37, 14;
+}
+[data-palette='red'] {
+  --heading: #321820;
+  --ink: #35202a;
+  --gray: #65515a;
+  --muted: #785e66;
+  --brand: #bd173b;
+  --strong: #9f1431;
+  --night: #390e1b;
+  --panel: #541726;
+  --mist: #ffecef;
+  --pale: #fff7f8;
+  --soft: #ffdce3;
+  --line: #f2dde2;
+  --edge: #e1bfc8;
+  --district: #ffd0da;
+  --district-light: #ffe4e9;
+  --district-dark: #f9a3b7;
+  --chart: #ff97ae;
+  --highlight: #ffdae2;
+  --photo-shade: 57, 14, 27;
+}
+[data-palette='green'] {
+  --heading: #12281f;
+  --ink: #1c2d26;
+  --gray: #4b6054;
+  --muted: #586e63;
+  --brand: #006c46;
+  --strong: #005b39;
+  --night: #112b21;
+  --panel: #203f31;
+  --mist: #e8f6ef;
+  --pale: #f5f9f7;
+  --soft: #d6eee1;
+  --line: #dceae1;
+  --edge: #bfd9cc;
+  --district: #c2e1cf;
+  --district-light: #deede3;
+  --district-dark: #9bd3b9;
+  --chart: #86cfaa;
+  --highlight: #bcf4d9;
+  --photo-shade: 17, 43, 33;
+}
+[data-palette='yellow']
+  :is(
+    .askGuide,
+    .primary,
+    .filters button[aria-pressed='true'],
+    .tabs button[aria-pressed='true'],
+    .weekdays button[aria-pressed='true'],
+    .neighborhood button[aria-pressed='true']
+  ) {
+  background: #ffcf2e;
+  color: #302208;
+  border-color: #d9a816;
+}
+[data-palette='yellow'] .weekdays button[aria-pressed='true'] i,
+[data-palette='yellow'] .districtMap g[aria-pressed='true'] .dong {
+  background: var(--strong);
+  fill: var(--strong);
+}
+[data-palette='yellow'] .askGuide svg {
+  color: inherit;
+}
+[data-palette='yellow'] .services a:nth-child(odd) span {
+  background: #ffe278;
+}
+[data-palette='yellow'] .feature h1 strong {
+  background-image: linear-gradient(transparent 66%, #ffda47 66%);
+}
+[data-palette] .utilityIn > .themeTrigger {
+  border-radius: 24px;
+  font-weight: 680;
+  gap: 6px;
+  white-space: nowrap;
+}
+.themeTrigger span {
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--edge);
+  background: var(--accent);
+  border-radius: 50%;
+}
+[data-design='b'] .themeTrigger span {
+  background: var(--brand);
+}
+.utilityIn .palettePanel {
+  width: min(348px, calc(100vw - 24px));
+  right: 0;
+  color: var(--ink);
+  padding: 10px 18px 16px;
+  border-radius: 18px;
+  box-shadow: 0 16px 50px #07132826;
+}
+.palettePanel h2 {
+  font-size: 18px;
+}
+.palettePanel h3 {
+  font-size: 15px;
+  margin: 16px 0 9px;
+}
+.palettePanel .row button {
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+}
+.swatches,
+.motionOptions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+.swatches button {
+  display: grid;
+  justify-items: center;
+  font-size: 13px;
+  font-weight: 620;
+  padding: 8px 0;
+  gap: 8px;
+  border-radius: 10px;
+}
+.swatches button:hover {
+  background: var(--pale);
+}
+.swatches button[aria-pressed='true'] {
+  font-weight: 800;
+  color: var(--brand);
+}
+.swatches button[aria-pressed='true'] span {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.swatches span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+}
+[data-swatch='navy'] {
+  background: #183968;
+}
+[data-swatch='blue'] {
+  background: #1159ce;
+}
+.swatches [data-swatch='yellow'] {
+  background: #ffcf2e;
+  color: #302208;
+}
+[data-swatch='red'] {
+  background: #bd173b;
+}
+[data-swatch='green'] {
+  background: #006c46;
+}
+.motionOptions {
+  grid-template-columns: 1.3fr 1fr 1fr;
+  background: var(--pale);
+  padding: 4px;
+  border-radius: 14px;
+}
+.motionOptions button {
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 620;
+  min-height: 40px;
+}
+.motionOptions [aria-pressed='true'] {
+  color: white;
+  background: var(--brand);
+}
+.palettePanel p {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--gray);
+}
+@media (min-width: 981px) and (max-width: 1150px) {
+  [data-design] .utilityIn {
+    gap: 10px;
+  }
+  [data-design] .utilityIn > .channels a {
+    width: 31px;
+  }
+}
+@media (max-width: 980px) {
+  [data-design] .utilityIn {
+    grid-template-columns: 1.15fr 1.3fr 1fr 0.8fr 0.75fr;
+  }
+  [data-design] .utilityIn .palettePanel {
+    right: 10px;
+  }
+}
+@media (max-width: 540px) {
+  [data-design] .utilityIn {
+    width: 100%;
+    padding-inline: 5px;
+    grid-template-columns: 1.05fr 1.3fr 0.96fr 0.79fr 0.76fr;
+  }
+  [data-design] .utilityIn > :is(a, button) {
+    font-size: clamp(11px, 3.25vw, 13px);
+    gap: 1px;
+  }
+  [data-design] .utilityIn > .themeTrigger {
+    gap: 4px;
+  }
+  [data-design] .utility-main small {
+    display: none;
+  }
+  [data-design] .utilityIn .palettePanel svg {
+    display: inline-block;
+  }
+  .themeTrigger span {
+    width: 13px;
+    height: 13px;
+    border-width: 1px;
+  }
+}
+@media (min-width: 741px) {
+  .members .finder {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .members .finder.byDistrict {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 28px;
+  }
+  .members .byDistrict .districtMap {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .members .filters {
+    align-content: start;
+  }
+}
+.finder .filters:empty {
+  display: none;
+}
+.districtMap {
+  width: 100%;
+}
+.districtMap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 690/467;
+  touch-action: manipulation;
+}
+.toMember,
+.keywords .mapShortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.toMember {
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--brand);
+}
+.toMember:hover {
+  text-decoration: underline;
+}
+.keywords .mapShortcut {
+  font-weight: 700;
+}
+@media (max-width: 860px) {
+  .districtPanel .districtMap {
+    max-width: 550px;
+  }
+  .districtMap svg {
+    filter: none;
+    overflow: hidden;
+  }
+  .districtPanel .districtMap svg {
+    max-height: none;
+  }
+  .members .byDistrict .districtMap {
+    align-self: stretch;
+    width: 100%;
+  }
+  .districtMap text {
+    font-size: 19px;
+    font-weight: 725;
+    letter-spacing: -0.035em;
+  }
+  .members .tabs {
+    gap: 4px;
+  }
+  .members .tabs button {
+    flex: 1;
+    font-size: 14px;
+    padding-inline: 3px;
+    white-space: nowrap;
+  }
+  .members .filters {
+    margin: 0;
+    gap: 6px;
+  }
+  .members .filters button {
+    font-size: 14px;
+    min-height: 42px;
+    padding: 8px 12px;
+  }
+  .members .byDistrict .filters {
+    margin-bottom: 14px;
+  }
+  .areaResults {
+    grid-row: 2;
+  }
+  .mapControls.pager {
+    margin-top: -40px;
+  }
+  .credits {
+    max-width: 100%;
+  }
+  .credits summary {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .districtMap:has(details[open]) + .mapControls {
+    margin-top: 8px;
+  }
+  .featureCopy .keywords {
+    gap: clamp(8px, 2.6vw, 14px);
+  }
+}
+@media (max-width: 480px) {
+  .featureCopy .keywords a:last-child {
+    display: none;
+  }
+  .featureCopy .keywords {
+    gap: clamp(9px, 3.8vw, 16px);
+  }
+  .members .finder {
+    gap: 10px;
+  }
+  .members .byDistrict .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .members .byDistrict .filters button {
+    font-size: 13px;
+    border-radius: 12px;
+    padding: 7px 5px;
+  }
+}
+@media (max-width: 365px) {
+  .members .tabs button {
+    font-size: 12px;
+  }
+  .mapControls.pager {
+    gap: 2px;
+  }
+  .mapControls.pager button {
+    width: 39px;
+  }
+  .mapControls.pager .toMember {
+    font-size: 13px;
+  }
+  .featureCopy .keywords a {
+    font-size: 12px;
+  }
+}

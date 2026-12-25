@@ -1,0 +1,421 @@
+/* The last selected photo is visible even when motion is disabled. */
+.fullphoto img[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.fullphoto img[aria-hidden='false'] {
+  opacity: 1;
+}
+.browseDay time {
+  display: block;
+}
+
+@keyframes enter-panel {
+  from {
+    opacity: 0.3;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes enter-detail {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes line-in {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@media screen {
+  [data-design] {
+    --ease-out: cubic-bezier(0.2, 0.78, 0.24, 1);
+  }
+  [data-design='a'] .feature h1 strong {
+    background-repeat: no-repeat;
+    animation: line-in 0.58s var(--ease-out) 0.1s backwards;
+  }
+  .feature .heroIn {
+    animation: enter-panel 0.52s var(--ease-out) 0.08s backwards;
+  }
+  .photoHero .fullphoto img {
+    transition:
+      opacity 0.42s var(--ease-out),
+      transform 0.7s var(--ease-out);
+  }
+  .feature .searchbox {
+    transition:
+      box-shadow 0.22s,
+      transform 0.22s var(--ease-out);
+  }
+  .feature .searchbox:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px #06163340;
+  }
+  .feature .searchbox button svg,
+  .browseDay button svg,
+  .dayData button svg,
+  .services a span {
+    transition:
+      transform 0.27s var(--ease-out),
+      background-color 0.2s;
+  }
+  .services a:is(:hover, :focus-visible) span,
+  .feature .searchbox button:is(:hover, :focus-visible) svg {
+    transform: scale(1.08);
+  }
+  .browseDay time,
+  .meetingContent,
+  .featuredMember > div,
+  .direct,
+  .utility-panel,
+  .headrow .menu-links,
+  .incoming,
+  .outgoing {
+    animation: enter-detail 0.24s var(--ease-out);
+  }
+  .dayInner .dayData > :is(span, a) {
+    animation: enter-detail 0.24s var(--ease-out);
+  }
+  .weekdays button,
+  .portraits button,
+  .finderModes button,
+  .committeeList button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  dialog[open] .chat,
+  dialog[open].shareDialog,
+  dialog[open] .dialogin {
+    animation: enter-panel 0.25s var(--ease-out);
+  }
+  .mast::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: var(--brand);
+    transform: scaleX(var(--reading, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
+  [data-revealing]:not(.metrics article):not(:focus-within) {
+    opacity: calc(0.62 + var(--entry) * 0.38);
+    translate: 0 calc((1 - var(--entry)) * 18px);
+  }
+  .metrics [data-revealing] .sticks i {
+    transform-origin: bottom;
+    transform: scaleY(clamp(0, calc(var(--entry) * 1.6 - var(--beat, 0)), 1));
+  }
+  .metrics [data-revealing] progress {
+    transform: scaleX(clamp(0, calc(var(--entry) * 1.36 - var(--beat, 0)), 1));
+  }
+  .metrics article > .barLink:nth-of-type(2) progress {
+    --beat: 0.12;
+  }
+  .metrics article > .barLink:nth-of-type(3) progress {
+    --beat: 0.24;
+  }
+  .metrics article > .barLink:nth-of-type(4) progress {
+    --beat: 0.36;
+  }
+  main
+    :is(.listrow, .result, .term, .news-items a, .destination, .membercard, .video-cards > div):is(
+      :focus-within,
+      :active
+    ) {
+    box-shadow: inset 3px 0 var(--brand);
+  }
+  [data-animations='on'] main :is(a, button, summary):active {
+    filter: brightness(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-animations='pending'] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-animations='off'] *,
+[data-animations='off'] *::before,
+[data-animations='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+[data-animations='off'] [data-design] .services a:hover,
+[data-animations='off'] [data-design] .fullphoto:hover img,
+[data-animations='off'] [data-design] .gallery button:hover img,
+[data-animations='off'] [data-design] .personal a:hover,
+[data-animations='off'] [data-design] .cards > a:hover,
+[data-animations='off'] [data-design] .billNumbers a:hover {
+  transform: none;
+}
+
+@media print {
+  .metrics article:last-child .sr {
+    position: static;
+    clip-path: none;
+  }
+  .metrics article:last-child :is(strong, b) [aria-hidden] {
+    display: none;
+  }
+}
+
+/* Use transform rather than separate translate and scale on older mobile WebViews. */
+@keyframes arrow-glint {
+  0%,
+  100% {
+    transform: rotate(var(--turn, 0deg));
+    filter: none;
+  }
+  45% {
+    transform: translate(var(--move-x, 3px), var(--move-y, 0px)) rotate(var(--turn, 0deg))
+      scale(1.22);
+    stroke-width: 2.7;
+    filter: drop-shadow(0 0 2px var(--flare)) drop-shadow(0 0 4px var(--flare));
+  }
+}
+@keyframes arrow-pulse {
+  0%,
+  43%,
+  100% {
+    transform: rotate(var(--turn, 0deg));
+    box-shadow: 0 0 0 0 transparent;
+  }
+  19% {
+    transform: translate(var(--move-x, 3px), var(--move-y, 0px)) rotate(var(--turn, 0deg))
+      scale(1.26);
+    stroke-width: 2.8;
+    box-shadow: 0 0 7px 2px var(--flare);
+  }
+}
+@keyframes map-pick {
+  from {
+    stroke-width: 6;
+    stroke: var(--chart);
+  }
+  to {
+    stroke-width: 2.8;
+    stroke: white;
+  }
+}
+@media screen {
+  .arrowCue {
+    border-radius: 50%;
+    transform-origin: center;
+    overflow: visible;
+    animation: arrow-glint 1.15s ease-in-out var(--cue-delay, 0.15s) 2;
+  }
+  .lucide-chevron-left {
+    --move-x: -3px;
+  }
+  .lucide-chevron-down {
+    --move-x: 0px;
+    --move-y: 3px;
+  }
+  details[open] > summary .lucide-chevron-down {
+    --turn: 180deg;
+    --move-y: -3px;
+  }
+  :is(.lucide-maximize-2, .lucide-rotate-ccw) {
+    --move-x: 0px;
+  }
+  .lucide-arrow-up {
+    --move-x: 0px;
+    --move-y: -3px;
+  }
+  :is(.lucide-arrow-up-right, .lucide-external-link) {
+    --move-x: 3px;
+    --move-y: -3px;
+  }
+  :is(.lucide-chevron-right, .lucide-arrow-right) {
+    --cue-delay: 0.36s;
+  }
+  .videoline a:last-child {
+    --cue-delay: 0.52s;
+  }
+  .metrics article:last-child {
+    --cue-delay: 0.64s;
+  }
+  :is(.steps, .breadcrumb) .arrowCue {
+    animation-iteration-count: 1;
+    --move-x: 1.5px;
+  }
+  .steps .arrowCue + span + .arrowCue {
+    --cue-delay: 0.75s;
+  }
+  .districtMap [aria-pressed='true']:not(:focus-visible) .dong {
+    animation: map-pick 0.48s ease-out;
+  }
+  .services a:active span {
+    transform: scale(0.92);
+  }
+}
+@media screen and (max-width: 980px), screen and (any-pointer: coarse), screen and (hover: none) {
+  .arrowCue,
+  [data-animations='pending']
+    svg:is(
+      [class*='lucide-arrow-'],
+      [class*='lucide-chevron-'],
+      .lucide-external-link,
+      .lucide-maximize-2,
+      .lucide-rotate-ccw,
+      .lucide-log-out
+    ) {
+    border-radius: 50%;
+    transform-origin: center;
+    overflow: visible;
+    animation: arrow-pulse 3s ease-in-out var(--cue-delay, 0s) infinite;
+  }
+}
+@media (hover: hover) {
+  :is(button, a, summary):hover .arrowCue {
+    animation: arrow-pulse 1.45s ease-in-out;
+  }
+  main :is(.listrow, .result, .term, .news-items a, .destination, .membercard):hover {
+    box-shadow: inset 3px 0 var(--brand);
+  }
+}
+:is(button, a, summary):is(:active, :focus-visible) .arrowCue {
+  animation: arrow-pulse 1.45s ease-in-out;
+}
+button:disabled .arrowCue {
+  animation: none;
+}
+.statActions,
+.statActions a,
+.statActions button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  flex-wrap: wrap;
+}
+.statActions button {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.metrics h3 :is(small, a) {
+  margin-left: auto;
+}
+.metrics h3 {
+  gap: 6px;
+}
+.replayMetric {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin: -6px -7px -6px 0;
+  place-items: center;
+  color: var(--highlight);
+  border-radius: 50%;
+}
+.replayMetric:is(:hover, :focus-visible, :active) {
+  color: white;
+  background: #ffffff20;
+}
+@media (max-width: 380px) {
+  .metrics h3 {
+    font-size: 17px;
+  }
+  .statActions {
+    font-size: 14px;
+  }
+}
+
+/* Each layer travels exactly one tile so the next loop starts in the same place. */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(var(--wind), calc(var(--tile) * 0.25), 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--wind) * 0.32), calc(var(--tile) * 0.5), 0);
+  }
+  75% {
+    transform: translate3d(calc(var(--wind) * -0.6), calc(var(--tile) * 0.75), 0);
+  }
+  100% {
+    transform: translate3d(0, var(--tile), 0);
+  }
+}
+.snowSwitch {
+  position: relative;
+}
+.snowSwitch[aria-pressed='false']::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 2px #000;
+}
+.snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#0716311a, #0716310f 56%, transparent);
+}
+.snowfall > i {
+  --tile: 272px;
+  --wind: 11px;
+  position: absolute;
+  inset: calc(0px - var(--tile)) -30px 0;
+  background: url('/images/main/snow.svg') repeat 0 0 / var(--tile) var(--tile);
+  opacity: 0.72;
+  animation: snowfall 11s linear -3s infinite;
+}
+.snowfall > i:nth-child(2) {
+  --tile: 393px;
+  --wind: -18px;
+  background-position: 123px 67px;
+  opacity: 0.96;
+  animation-duration: 8.7s;
+  animation-delay: -6s;
+}
+.snowfall > i:last-child {
+  --tile: 551px;
+  --wind: 24px;
+  background-position: 45px 157px;
+  opacity: 1;
+  animation-duration: 7.2s;
+  animation-delay: -1s;
+}
+@media (max-width: 540px) {
+  .snowfall > i {
+    --tile: 218px;
+  }
+  .snowfall > i:nth-child(2) {
+    --tile: 307px;
+  }
+  .snowfall > i:last-child {
+    --tile: 407px;
+  }
+}
+@media print {
+  .snowfall,
+  .snowSwitch {
+    display: none;
+  }
+}

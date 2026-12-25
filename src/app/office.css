@@ -1,0 +1,676 @@
+/* Shared controls for resident subscriptions and the staff workspace */
+.opLink,
+.opsIntro,
+.opsIntro button,
+.opsCounts button,
+.opsSchedule,
+.taskLine,
+.taskLine button,
+.opsActions,
+.taskFilters,
+.billActions,
+.watchButton,
+.watchToast,
+.watchToast button,
+.alertBell,
+.inboxIntro,
+.inboxIntro a,
+.interestBox h2,
+.interestBox form,
+.wordList,
+.wordList button,
+.savedBill,
+.savedBill button,
+.watchRefresh,
+.noticeLine .row button,
+.taskFilters button,
+.billInvite,
+.billInvite b,
+.pushConsent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.opLink,
+.watchRefresh,
+.noticeLine .row button,
+.noticeLine .row a,
+.clearWatch,
+.opsActions button {
+  color: var(--brand);
+  font-weight: 630;
+  font-size: 15px;
+  min-height: 44px;
+}
+.opLink:hover,
+.opsActions button:hover,
+.watchRefresh:hover,
+.clearWatch:hover,
+.noticeLine a:hover,
+.savedBill a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.manage .wrap {
+  max-width: 1176px;
+}
+.manage .adminBar {
+  border-bottom: 1px solid var(--line);
+  background: white;
+  color: var(--heading);
+}
+.manage .adminBar small,
+.manage .adminBar button,
+.manage .adminBar a:hover {
+  color: var(--brand);
+}
+.adminTitle {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.adminTitle .opLink {
+  margin-left: auto;
+}
+.manage nav {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.manage nav button {
+  white-space: nowrap;
+}
+.opsIntro,
+.inboxIntro {
+  background: radial-gradient(ellipse at 94% 120%, var(--brand), transparent 65%), var(--night);
+  border-radius: 22px;
+  padding: 30px 34px;
+  color: white;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.manage .opsIntro h2,
+.inner .inboxIntro h2 {
+  color: white;
+  font-size: clamp(23px, 2.2vw, 32px);
+  margin: 8px 0;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.opsIntro small,
+.inboxIntro small,
+.opsIntro .date {
+  color: var(--highlight);
+  font-weight: 650;
+  font-size: 15px;
+}
+.manage .opsIntro p,
+.inner .inboxIntro p {
+  color: var(--mist);
+  font-size: 16px;
+  margin: 0;
+}
+.opsIntro button,
+.inboxIntro a {
+  background: white;
+  color: var(--strong);
+  min-height: 48px;
+  font-weight: 680;
+  padding: 11px 19px;
+  border-radius: 12px;
+}
+.opsIntro button:hover,
+.inboxIntro a:hover {
+  background: var(--mist);
+}
+.opsCounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+.opsCounts button {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 19px;
+  padding: 22px;
+  color: var(--heading);
+  font-weight: 640;
+  text-align: left;
+  gap: 6px;
+}
+.opsCounts button:hover {
+  border-color: var(--brand);
+}
+.opsCounts svg {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  color: var(--brand);
+  background: var(--mist);
+  border-radius: 12px;
+  padding: 8px;
+  width: 38px;
+  height: 38px;
+}
+.opsCounts b {
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.opsCounts b small {
+  font-weight: 600;
+  font-size: 17px;
+  margin-left: 3px;
+}
+.opsCounts span,
+.opsLog small,
+.opsSchedule small,
+.taskLine span,
+.noticeLine small,
+.interestBox > small {
+  font-size: 14px;
+  color: var(--gray);
+  font-weight: 460;
+}
+.opsGrid,
+.inboxGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.opsGrid .adminBox,
+.interestBox {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 20px;
+  padding: 26px;
+  min-width: 0;
+}
+.opsGrid aside .adminBox + .adminBox,
+.interestBox + .interestBox {
+  margin-top: 20px;
+}
+.opsGrid aside > .opLink {
+  margin-top: 8px;
+}
+.opsEmpty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--gray);
+}
+.opsEmpty svg {
+  color: var(--brand);
+  margin: 0 auto 12px;
+}
+.opsEmpty h3 {
+  font-size: 18px;
+}
+.opsLog,
+.opsSchedule {
+  border-top: 1px solid var(--line);
+  text-align: left;
+  padding: 13px 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.opsSchedule {
+  width: 100%;
+  justify-content: space-between;
+}
+.opsSchedule svg,
+.taskLine svg {
+  flex-shrink: 0;
+}
+.opsLog small,
+.opsSchedule small {
+  display: block;
+  margin-bottom: 5px;
+}
+.opsActions button {
+  padding: 0 12px;
+  background: var(--pale);
+  border-radius: 12px;
+}
+.taskForm,
+.opsReview {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--pale);
+  margin: 14px 0;
+}
+.taskForm > label:first-child {
+  margin: 0;
+}
+.taskFilters {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.taskFilters button,
+.wordList button,
+.watchButton {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-weight: 630;
+  font-size: 15px;
+  background: white;
+  color: var(--brand);
+}
+.taskFilters button[aria-pressed='true'],
+.watchButton[aria-pressed='true'] {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+.taskFilters button:hover,
+.wordList button:hover,
+.watchButton:hover {
+  border-color: var(--brand);
+}
+.manage .taskFilters select {
+  width: auto;
+  margin: 0 0 0 auto;
+  font-size: 15px;
+  min-height: 42px;
+}
+.taskLine > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.taskLine h3,
+.noticeLine h3,
+.opsReview h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+.taskLine button,
+.savedBill button,
+.watchToast button {
+  width: 39px;
+  height: 44px;
+  justify-content: center;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+.taskLine button:hover,
+.savedBill button:hover {
+  background: var(--mist);
+  border-radius: 50%;
+}
+.taskLine b {
+  color: var(--brand);
+}
+.opsReview p,
+.noticeLine p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.manage select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.manage form[hidden] {
+  display: none;
+}
+.opsReview .opLink {
+  display: inline-flex;
+}
+.manage .adminBox .opsReview .primary {
+  margin: 0;
+}
+.manage .editGrid .adminBox {
+  overflow-wrap: anywhere;
+}
+.alertBell {
+  justify-content: center;
+  width: 42px;
+  height: 44px;
+  position: relative;
+  flex-shrink: 0;
+  color: var(--heading);
+}
+.alertBell:hover {
+  color: var(--brand);
+}
+.alertBell span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font: 700 12px/18px system-ui;
+  min-width: 18px;
+  background: var(--brand);
+  color: white;
+  border-radius: 20px;
+  padding: 0 4px;
+}
+.billActions,
+.billInvite {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.billActions {
+  margin-top: 12px;
+}
+.billInvite {
+  margin: 18px 0;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--mist);
+  color: var(--brand);
+  font-weight: 660;
+}
+.billInvite b {
+  font-size: 15px;
+}
+.watchToast {
+  position: fixed;
+  z-index: 23;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 76px;
+  background: var(--night);
+  color: white;
+  padding: 8px 15px 8px 22px;
+  box-shadow: 0 12px 36px #101b3129;
+  border-radius: 16px;
+  width: max-content;
+  max-width: 92%;
+}
+.watchToast button {
+  color: white;
+}
+.inboxGrid {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.inboxIntro strong {
+  color: var(--highlight);
+}
+.watchStatus {
+  font-size: 15px;
+  color: var(--brand);
+  font-weight: 670;
+  padding: 8px 0;
+  min-height: 24px;
+}
+.inner .interestBox h2 {
+  font-size: 21px;
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.inner .interestBox h2 small {
+  font-size: 15px;
+  color: var(--brand);
+}
+.inner .interestBox p,
+.pushConsent {
+  font-size: 15px;
+  color: var(--gray);
+  margin: 10px 0 16px;
+  line-height: 1.65;
+}
+.interestBox form input {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  padding: 10px 14px;
+}
+.wordList {
+  flex-wrap: wrap;
+  margin: 12px 0 24px;
+}
+.wordList button {
+  background: var(--mist);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  text-align: left;
+}
+.wordList button svg {
+  flex-shrink: 0;
+}
+.interestBox hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.savedBill,
+.noticeLine {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.savedBill {
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 620;
+}
+.pushConsent {
+  align-items: flex-start;
+}
+.pushConsent input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+.clearWatch {
+  display: block;
+  margin-top: 14px;
+}
+.taskFilters .readAll {
+  margin-left: auto;
+  padding-inline: 8px;
+  font-size: 14px;
+  border: 0;
+}
+.noticeLine h3 {
+  margin: 8px 0 12px;
+}
+.noticeLine b {
+  color: var(--brand);
+}
+.interestBox .opLink {
+  display: inline-flex;
+}
+@media (max-width: 1120px) {
+  #top .mast.compact .headrow .searchbox.mini {
+    width: 125px;
+  }
+  .manage nav {
+    gap: 6px 16px;
+  }
+  .adminTitle h1 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 910px) {
+  .opsGrid,
+  .inboxGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opsCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .manage nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .manage nav button {
+    justify-content: center;
+  }
+  .adminTitle h1 {
+    width: 100%;
+  }
+  .adminTitle .opLink {
+    margin-left: 0;
+  }
+  .opsGrid .adminBox,
+  .interestBox {
+    padding: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .manage .wrap {
+    width: 93%;
+  }
+  .opsIntro,
+  .inboxIntro {
+    padding: 22px;
+    gap: 15px;
+  }
+  .opsIntro button,
+  .inboxIntro a {
+    width: 100%;
+    justify-content: center;
+  }
+  .opsCounts {
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .opsCounts button {
+    padding: 13px;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .opsCounts b {
+    font-size: 27px;
+  }
+  .opsCounts span {
+    font-size: 13px;
+  }
+  .opsCounts svg {
+    display: none;
+  }
+  .opsGrid .adminBox,
+  .interestBox {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .inner .interestBox h2,
+  .manage h2 {
+    font-size: 19px;
+  }
+  .manage .taskFilters select {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .taskFilters button {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .taskFilters .readAll {
+    margin-left: 0;
+  }
+  .taskLine {
+    gap: 1px;
+  }
+  .taskLine button {
+    width: 34px;
+  }
+  .taskLine span {
+    font-size: 13px;
+  }
+  .manage .row,
+  .interestBox .row {
+    flex-wrap: wrap;
+  }
+  .manage nav button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .manage .period {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .manage .period input {
+    max-width: 100%;
+  }
+  .adminTitle {
+    padding: 19px 0 10px;
+    gap: 0;
+  }
+  .manage .serviceLine {
+    gap: 0;
+  }
+  .adminTitle h1 {
+    font-size: 24px;
+  }
+  .manage .feedback:empty {
+    min-height: 0;
+  }
+  .billInvite {
+    padding: 14px;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .billInvite b {
+    font-size: 14px;
+  }
+  .alertBell {
+    width: 35px;
+  }
+}
+@media (max-width: 420px) {
+  #top .mast.compact .headrow .searchbox.mini {
+    width: 100px;
+  }
+  #top .mast.compact .headrow .mini input {
+    padding-left: 8px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  #top .mast.compact .headrow .searchbox.mini {
+    width: 84px;
+  }
+  #top .mast.compact .headrow .mini input {
+    padding-left: 6px;
+    font-size: 12px;
+  }
+  #top .mast.compact .headrow .mini button {
+    width: 28px;
+  }
+  .manage nav button svg {
+    display: none;
+  }
+  .interestBox .taskFilters button {
+    padding: 7px;
+  }
+  .taskForm {
+    padding: 12px;
+  }
+}
+
+.watchJumps {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.watchJumps a:first-child:not(:only-child) {
+  background: var(--panel);
+  border: 1px solid var(--chart);
+  color: white;
+}
+#my-notices {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 600px) {
+  .watchJumps {
+    width: 100%;
+  }
+  .inboxIntro .watchJumps a {
+    flex: 1;
+    padding-inline: 8px;
+    white-space: nowrap;
+    min-width: 112px;
+    font-size: 14px;
+  }
+}
