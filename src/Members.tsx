@@ -3,10 +3,10 @@ import records from './records.json'
 import { stages, type Entry } from './content'
 import { useBills } from './Notifications'
 import Link from 'next/link'
-import { useState } from 'react'
-import { Search, ChevronRight, X } from 'lucide-react'
-import { areas, district, data } from './model'
-import { matchMember } from './logic'
+import { useRef, useState } from 'react'
+import { Search, ChevronRight, ChevronLeft, X } from 'lucide-react'
+import { areas, district, data, standingCommittees } from './model'
+import { matchMember, orderMembers } from './logic'
 import { Ext } from './Shell'
 
 import { DistrictMap } from './District'
@@ -17,7 +17,8 @@ const modes = [
   ['party', '정당별'],
 ]
 type Member = (typeof data.members)[number]
-export function MemberCard({ m }: { m: Member }) {
+export function MemberCard({ m, committee }: { m: Member; committee?: string }) {
+  const role = committee ? (m.role.startsWith(committee + ' ') ? m.role.slice(committee.length + 1) : m.career.includes(committee + ' 부위원장') ? '부위원장' : '위원') : m.role
   return (
     <Link className="membercard" href={'/member/' + m.id}>
       <img
@@ -29,7 +30,7 @@ export function MemberCard({ m }: { m: Member }) {
       />
       <div>
         <h3>
-          {m.name} <small>{m.role}</small>
+          {m.name} <small>{role}</small>
         </h3>
         <p>
           {m.district} {m.dongs.join(' · ')}
@@ -194,19 +195,18 @@ export function Members({
   const [filter, choose] = useState('')
   const options =
     mode === 'committee'
-      ? [...new Set(data.members.flatMap((m) => m.committees))]
+      ? standingCommittees
       : mode === 'party'
-        ? [...new Set(data.members.map((m) => m.party))]
+        ? ['더불어민주당', '국민의힘', ...new Set(data.members.map((m) => m.party).filter(p => p !== '더불어민주당' && p !== '국민의힘'))]
         : mode === 'district'
           ? areas
           : []
-  const members = data.members
-    .filter(
+  const selectedCommittee = mode === 'committee' ? (filter || (standingCommittees.includes(q) ? q : '')) : undefined
+  const members = orderMembers(data.members.filter(
       (m) =>
         matchMember(m, q) &&
         (!filter || m.district === filter || m.party === filter || m.committees.includes(filter)),
-    )
-    .sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+    ), selectedCommittee)
   function select(f: string) {
     choose(filter === f ? '' : f)
     setQ('')
@@ -240,7 +240,7 @@ export function Members({
             <Search size={21} />
             <input
               type="search"
-              aria-label="동 이름 또는 의원 이름 찾기"
+              aria-label="선거구, 동 이름 또는 의원 이름 찾기"
               maxLength={100}
               placeholder="동 이름 또는 의원 이름"
               value={q}
@@ -279,7 +279,7 @@ export function Members({
         </div>
         <div className="cards">
           {members.map((m) => (
-            <MemberCard key={m.id} m={m} />
+            <MemberCard key={m.id} m={m} committee={selectedCommittee} />
           ))}
         </div>
         {members.length === 0 && (
@@ -288,4 +288,49 @@ export function Members({
       </div>
     </div>
   )
+}
+
+export function MemberRibbon() {
+  const rail = useRef<HTMLDivElement>(null)
+  const [position, setPosition] = useState({start:true,end:false})
+  function sync() {
+    const el=rail.current
+    if(el) setPosition({start:el.scrollLeft <= 2,end:el.scrollLeft + el.clientWidth >= el.scrollWidth - 2})
+  }
+  function move(direction:number) {
+    const el=rail.current
+    if(el) el.scrollBy({left: direction * Math.max(112,el.clientWidth - 112),behavior:'auto'})
+    sync()
+  }
+  return (
+    <section className="wrap memberRibbon" aria-labelledby="home-members-title">
+      <div className="row"><div><p className="ribbonKicker">제10대 마포구의회</p><h2 id="home-members-title">의원 홈페이지 안내</h2></div>
+        <div className="ribbonActions">
+          <button type="button" aria-label="이전 의원 사진" aria-controls="home-member-rail" disabled={position.start} onClick={()=>move(-1)}><ChevronLeft size={19}/></button>
+          <button type="button" aria-label="다음 의원 사진" aria-controls="home-member-rail" disabled={position.end} onClick={()=>move(1)}><ChevronRight size={19}/></button>
+          <Link className="more" href="/member/active?mode=name">전체 19명 <ChevronRight size={16} /></Link>
+        </div></div>
+      <p className="ribbonHint">의원 사진을 선택하면 약력, 의정활동과 공식 의원 홈페이지를 확인할 수 있습니다.</p>
+      <div ref={rail} onScroll={sync} id="home-member-rail" className="memberRail" tabIndex={0} aria-label="의장 및 현역의원 19명">
+        {orderMembers(data.members).map(m => (
+          <Link className="faceTile" key={m.id} href={'/member/' + m.id}>
+            <img src={'/images/members/member-' + m.id + '.jpg'} width={78} height={93} alt={m.name + ' 의원'} />
+            <strong>{m.name}</strong><small>{m.role === '의장' ? '의장 · ' : ''}{m.district}</small>
+            <small>{m.party}</small>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+export function CommitteeDirectory() {
+  return <section className="committeeDirectory">
+    <h2>제10대 상임위원회 구성</h2>
+    <p className="muted">위원장, 더불어민주당, 국민의힘 순으로 표시합니다. 동일 정당 내에서는 가나다순입니다.</p>
+    {standingCommittees.map(c => <section key={c} className="committeeGroup"><div className="row"><h3>{c}</h3>
+      <Link className="more" href={'/member/active?mode=committee&q=' + encodeURIComponent(c)}>위원회 의원 검색 <ChevronRight size={16} /></Link></div>
+      <div className="cards">{orderMembers(data.members.filter(m => m.committees.includes(c)),c).map(m => <MemberCard key={m.id} m={m} committee={c}/>)}</div>
+    </section>)}
+    <Ext href="https://council.mapo.seoul.kr/kr/member/active3.do">공식 위원회별 의원 안내</Ext>
+  </section>
 }

@@ -1,4 +1,4 @@
-import { menus } from './model'
+import { internationalMenus as menus } from './model'
 export const languages = {
   en: [
     'Mapo-gu Council',
@@ -90,7 +90,7 @@ export function International({ lang }: { lang: keyof typeof languages }) {
       <header className="wrap">
         <div>
           <a href={'/guide/' + lang}>
-            <img width="40" height="40" src="/images/common/council-mark.svg" alt="" /> {title}
+            <img width="40" height="40" src="/images/common/ico_council.png" alt="" /> {title}
           </a>
           <nav>
             <a href="/">한국어</a>
@@ -107,7 +107,7 @@ export function International({ lang }: { lang: keyof typeof languages }) {
               {g.title}
             </a>
           ))}
-          <a href="#links">{all} ☰</a>
+          <a href="#links">{all} ☰</a><a href="/guide/sitemap">전체 메뉴 (한국어)</a>
         </nav>
       </header>
       <main>

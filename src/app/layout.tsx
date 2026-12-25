@@ -12,6 +12,7 @@ import './design.css'
 import './appearance.css'
 import './motion.css'
 import './office.css'
+import './revision.css'
 import { base, siteName, summary } from '../site'
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: siteName,
   description: summary['/'],
   robots: { index: false, follow: false },
-  icons: { icon: '/images/common/council-mark.svg' },
+  icons: { icon: '/images/common/ico_council.png' },
 }
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const prefs = await cookies()

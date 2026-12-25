@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Header, Footer } from '../../../Shell'
 import { Utilities } from '../../../Utilities'
-import { Guide } from '../../../Guide'
 import { Article } from '../../../Publication'
 import { published } from '../../../server/store'
 import { cache } from 'react'
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
       type: 'article',
       images: ['/images/main/council.webp'],
     },
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: false },
     alternates: { canonical: '/posts/' + e.id },
   }
 }
@@ -48,7 +47,6 @@ export default async function Post({ params }: Props) {
         </Link>
       </main>
       <Footer />
-      <Guide />
     </div>
   )
 }

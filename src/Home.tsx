@@ -23,7 +23,7 @@ import { Banners } from './Banners'
 import { Neighborhood } from './District'
 import { Stats, BillNumbers } from './Stats'
 import Agenda, { Week } from './Agenda'
-import { QuickSearch } from './QuickSearch'
+import { MemberRibbon } from './Members'
 import { data, newsRows, newsPaths, newsTabs, videos, videoLinks } from './model'
 
 import { Ext } from './Shell'
@@ -136,11 +136,11 @@ export function Gallery() {
 export default function Home({ posts, design }: { posts: Entry[]; design: Theme }) {
   return (
     <>
+      <MemberRibbon />
       <div className="feature">
         {design === 'a' && (
           <h1>
-            열정으로 열일하는 <strong>열린 의회</strong>
-            <em> 마포구의회</em>
+            열정으로 열일하는 <strong>열린의회입니다</strong>
           </h1>
         )}
         <div className="heroStage">
@@ -150,11 +150,10 @@ export default function Home({ posts, design }: { posts: Entry[]; design: Theme 
               {design !== 'a' && (
                 <h1>
                   <span>열정으로 열일하는</span>
-                  <strong>열린 의회{design === 'c' ? '입니다.' : ''}</strong>
+                  <strong>열린의회입니다</strong>
                 </h1>
               )}
               <div className="heroIn">
-                <QuickSearch />
                 <div className="keywords">
                   <a className="mapShortcut" href="#districts">
                     <MapPin size={16} />
@@ -237,6 +236,7 @@ export default function Home({ posts, design }: { posts: Entry[]; design: Theme 
             </Link>
           </div>
           <Gallery />
+          <div className="actions galleryActions"><Ext href="https://council.mapo.seoul.kr/kr/activity/bbsGallery.do">의회 사진 전체</Ext><Link className="secondary" href="/member/active?mode=name">의원 홈페이지 안내 <ArrowRight size={16} /></Link></div>
         </section>
       </div>
       <Banners />

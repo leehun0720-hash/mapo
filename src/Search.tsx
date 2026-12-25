@@ -6,8 +6,8 @@ import { AlertStatus, WatchButton, useBills } from './Notifications'
 import Link from 'next/link'
 import { ArrowRight, Search, FileText, Video } from 'lucide-react'
 import { taskQuery, aliases, normalize, matchMember, matches, cleanQuery } from './logic'
-import { data, official, menus, videoLinks, articleUrl, disclosures, videos } from './model'
-import { Ext, SearchBox } from './Shell'
+import { data, orderedMembers, official, menus, videoLinks, articleUrl, disclosures, videos } from './model'
+import { Ext } from './Shell'
 import type { Entry } from './content'
 import { PostRow } from './Publication'
 import { MemberCard } from './Members'
@@ -121,12 +121,13 @@ export function Results({ q: raw, posts: extra }: { q: string; posts: Entry[] })
     ...disclosures.map((d) => [d.name, d.path]),
   ]
   const menuItems = links
+    .filter(([title, p], i) => links.findIndex(([t, url]) => t === title && p === url) === i)
     .filter(([title, p]) => p === hit || matches(q, title))
     .sort((a, b) => Number(b[1] === hit) - Number(a[1] === hit))
   const bills = useBills().filter((b) =>
     matches(q, b.title, b.billNo, b.proposer, b.committee, b.result),
   )
-  const members = data.members.filter((m) => matchMember(m, q))
+  const members = orderedMembers.filter((m) => matchMember(m, q))
   const laws = data.laws.filter((l) => matches(q, '입법예고', String(l.no), ...l.names))
   const minutes = data.minutes.filter((m) => matches(q, '회의록', m.title, m.date))
   const posts = [...data.posts, ...data.press].filter((p) => matches(q, p.title, p.meta))
@@ -140,11 +141,11 @@ export function Results({ q: raw, posts: extra }: { q: string; posts: Entry[] })
       name: '메뉴',
       items: menuItems.map(([t, p]) =>
         p.startsWith('http') ? (
-          <Ext key={p} href={p}>
+          <Ext key={t + p} href={p}>
             {t}
           </Ext>
         ) : (
-          <Link className="destination" href={p} key={p}>
+          <Link className="destination" href={p} key={t + p}>
             {t}
             <ArrowRight size={18} />
           </Link>
@@ -214,7 +215,6 @@ export function Results({ q: raw, posts: extra }: { q: string; posts: Entry[] })
   return (
     <>
       <AlertStatus />
-      <SearchBox value={raw} />
       {raw !== q && (
         <p>
           ‘{raw}’에서 ‘{q}’ 핵심어로 찾았습니다.

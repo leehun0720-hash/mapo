@@ -64,3 +64,11 @@ export function taskQuery(input: string) {
   if (/^(회의)?방청(신청)?(방법|어떻게하나요)$/.test(s)) return '방청'
   return s.match(/^([가-힣0-9]+동)(담당)?(구)?의원(은|이)?(누구(인가요|예요)?)?$/)?.[1] || input
 }
+
+type CouncilMember = { name: string; role: string; party: string; committees: string[] }
+/** Institutional chair first, then the requested directory order; equal treatment of each member. */
+export function orderMembers<T extends CouncilMember>(members: readonly T[], committee?: string): T[] {
+  const priority = (m: T) => committee ? Number(m.role !== committee + ' 위원장') : Number(m.role !== '의장')
+  const partyRank = (m: T) => m.party === '더불어민주당' ? 0 : m.party === '국민의힘' ? 1 : 2
+  return [...members].sort((a, b) => priority(a) - priority(b) || partyRank(a) - partyRank(b) || a.name.localeCompare(b.name, 'ko'))
+}

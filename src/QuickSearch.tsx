@@ -8,9 +8,9 @@ import { data, menus } from './model'
 import { taskQuery, cleanQuery, matchMember, matches, normalize } from './logic'
 
 const links = menus.flatMap((m) => m.items).filter(([, p]) => p.startsWith('/'))
-export function QuickSearch() {
+export function QuickSearch({ initial = '' }: { initial?: string }) {
   const catalog = useBills()
-  const [word, set] = useState('')
+  const [word, set] = useState(initial)
   const [focused, focus] = useState(false)
   const q = taskQuery(cleanQuery(word))
   const results =
@@ -74,6 +74,7 @@ export function QuickSearch() {
         <input
           type="search"
           name="q"
+          value={word}
           maxLength={100}
           aria-label="통합검색"
           required

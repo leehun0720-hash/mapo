@@ -12,11 +12,16 @@ const signature = (s: string) =>
     .update('mapoe-v2:' + s)
     .digest('base64url')
 export function signedIn(req: NextRequest) {
-  const [exp, id, sig] = (req.cookies.get(cookie)?.value || '').split('.')
+  const parts = (req.cookies.get(cookie)?.value || '').split('.')
+  if (parts.length !== 3) return false
+  const [exp, id, sig] = parts
+  const now = Date.now()
   return !!(
     password().length >= 20 &&
-    sig &&
-    Number(exp) > Date.now() &&
+    /^[0-9]{13}$/.test(exp) &&
+    /^[0-9a-f-]{36}$/i.test(id) &&
+    /^[A-Za-z0-9_-]{43}$/.test(sig) &&
+    Number(exp) > now && Number(exp) <= now + lifetime * 1000 &&
     timingSafeEqual(digest(sig), digest(signature(exp + '.' + id)))
   )
 }
@@ -85,7 +90,10 @@ export function throttle(req: NextRequest, group: string, max: number, secs: num
       ? req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for')?.split(',')[0]
       : 'local')
   const now = Date.now()
-  if (counters.size > 3000) for (const [key, r] of counters) if (r.until < now) counters.delete(key)
+  if (counters.size >= 3000) {
+    for (const [key, r] of counters) if (r.until < now) counters.delete(key)
+    if (!counters.has(id) && counters.size >= 3000) throw new Problem('요청이 많습니다. 잠시 후 다시 시도하세요.', 429)
+  }
   const entry = counters.get(id)
   if (!entry || entry.until < now) counters.set(id, { until: now + secs * 1000, count: 1 })
   else if (++entry.count > max) throw new Problem('요청이 많습니다. 잠시 후 다시 시도하세요.', 429)

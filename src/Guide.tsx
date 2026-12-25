@@ -55,7 +55,7 @@ export function Guide() {
       <dialog className="guide" aria-labelledby="guideTitle" ref={modal}>
         <div className="chat">
           <div className="chatTop">
-            <img alt="" src="/images/common/council-mark.svg" width="34" height="34" />
+            <img alt="" src="/images/common/ico_council.png" width="34" height="34" />
             <div>
               <h2 id="guideTitle">마포구의회 AI 안내</h2>
               <small>홈페이지 자료 기반 질의응답</small>

@@ -15,7 +15,7 @@ import {
   BookOpenText,
   MapPin,
 } from 'lucide-react'
-import { data } from './model'
+import { data, orderedMembers } from './model'
 import { Ext } from './Shell'
 import { findHelp, topics, helpUrl, verified, type Topic } from './help'
 
@@ -44,7 +44,7 @@ export function Resident() {
       warn(true)
     }
   }, [])
-  const list = data.members.filter((m) => m.dongs.includes(dong))
+  const list = orderedMembers.filter((m) => m.dongs.includes(dong))
   function change(value: string, save: boolean) {
     set(value)
     try {

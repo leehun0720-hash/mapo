@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+const { PORT, MAPOE_ADMIN_PASSWORD: password } = process.env
+assert.ok(PORT && password)
+const base = 'http://127.0.0.1:' + PORT
+const post = (body, origin = base, cookie = '') => fetch(base + '/api/admin', { method:'POST', headers:{origin,cookie,'content-type':'application/json'},body:JSON.stringify(body) })
+const unauth = await fetch(base+'/api/admin')
+assert.equal(unauth.status,401)
+assert.match(unauth.headers.get('cache-control'),/no-store/)
+assert.equal((await post({action:'login',password},'https://other.test')).status,403)
+const login = await post({action:'login',password})
+assert.equal(login.status,200)
+const cookie = login.headers.get('set-cookie').split(';')[0]
+assert.match(login.headers.get('set-cookie'),/HttpOnly/i)
+assert.match(login.headers.get('set-cookie'),/SameSite=strict/i)
+assert.equal((await fetch(base+'/api/admin',{headers:{cookie:cookie+'.extra'}})).status,401)
+let payload = await login.json()
+assert.ok(!Object.hasOwn(payload,'secret'))
+assert.ok(!Object.hasOwn(payload,'password'))
+const pub = await fetch(base)
+assert.match(pub.headers.get('content-security-policy'),/frame-ancestors 'none'/)
+assert.match(pub.headers.get('x-robots-tag'),/noindex/)
+const guide = await fetch(base+'/api/guide',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({question:'010-1234-5678'})})
+assert.equal(guide.status,400)
+assert.equal((await post({action:'logout'},base,cookie)).status,200)
+console.log('무인증·CSRF·쿠키 변조·비밀 비노출·CSP·robots·개인정보 차단 통과')

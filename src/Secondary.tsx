@@ -3,6 +3,7 @@ import sources from './sources.json'
 import { data, official, getTitle } from './model'
 import { Row } from './Search'
 import { Ext } from './Shell'
+import { CommitteeDirectory } from './Members'
 import pages from './pages.json'
 const publicPages: Record<string, { url: string; blocks: { title: string; lines: string[] }[] }> =
   pages
@@ -104,6 +105,7 @@ export function Secondary({ path }: { path: string }) {
           {getTitle(path)} 전체 보기
         </Ext>
       </div>
+      {path === '/intro/committee' && <CommitteeDirectory />}
       {page?.blocks.map((b, i) => (
         <details open={i === 0 || page.blocks.length < 4} className="term prose" key={i}>
           <summary>{b.title}</summary>

@@ -4,6 +4,8 @@ import { AlertBell } from './Notifications'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronDown, Menu, Search, X, ArrowUp } from 'lucide-react'
 import { menus, official, data } from './model'
+import { QuickSearch } from './QuickSearch'
+import { Guide } from './Guide'
 import { Channels, SharePage } from './Social'
 export function Ext({
   href,
@@ -24,7 +26,7 @@ export function Ext({
 export function Logo() {
   return (
     <Link href="/" className="logo">
-      <img alt="" src="/images/common/council-mark.svg" width={44} height={44} />
+      <img alt="" src="/images/common/ico_council.png" width={44} height={44} />
       <span>
         마포구의회<small>MAPO-GU COUNCIL</small>
       </span>
@@ -67,18 +69,11 @@ export function MenuLinks({ i }: { i: number }) {
     </div>
   )
 }
-export function Header({ home }: { home: boolean }) {
+export function Header({ home, query = '' }: { home: boolean; query?: string }) {
   const [open, setOpen] = useState(-1)
   const dialog = useRef<HTMLDialogElement>(null)
-  const [showBar, setShow] = useState(false)
   const header = useRef<HTMLElement>(null)
   useEffect(() => {
-    const handleScroll = () => {
-      const form = document.querySelector('.heroIn .searchbox')
-      setShow(
-        !!form && form.getBoundingClientRect().bottom <= (header.current?.offsetHeight ?? 0) + 8,
-      )
-    }
     const blur = (e: Event) => {
       if (!header.current?.contains(e.target as Node)) setOpen(-1)
     }
@@ -88,26 +83,20 @@ export function Header({ home }: { home: boolean }) {
         header.current?.querySelector('details')?.removeAttribute('open')
       }
     }
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll)
     document.addEventListener('pointerdown', blur)
     document.addEventListener('keydown', esc)
     return () => {
-      window.removeEventListener('resize', handleScroll)
-      window.removeEventListener('scroll', handleScroll)
       document.removeEventListener('pointerdown', blur)
       document.removeEventListener('keydown', esc)
     }
   }, [home])
-  const searchVisible = !home || showBar
   return (
     <>
       <a className="skip" href="#content">
         본문 바로가기
       </a>
       <header
-        className={'mast ' + (searchVisible ? 'compact' : '')}
+        className="mast revisedMast"
         ref={header}
         onMouseLeave={() => setOpen(-1)}
         onBlur={(e) => {
@@ -116,44 +105,27 @@ export function Header({ home }: { home: boolean }) {
       >
         <div className="wrap headrow">
           <Logo />
-          <nav aria-label="주요 메뉴">
+          <div className="globalSearch">
+            <QuickSearch key={query} initial={query} />
+          </div>
+          <div className="tools" onMouseEnter={() => setOpen(-1)}>
+            <Guide />
+            <AlertBell />
+            <SharePage />
+            <button className="hamburger" aria-label="전체메뉴 열기" onClick={() => {
+              setOpen(-1)
+              dialog.current?.showModal()
+            }}><Menu size={29} /></button>
+          </div>
+          <nav className="revisedNav" aria-label="주요 메뉴">
             {menus.map((m, i) => (
               <div key={m.name} className="navitem" onMouseEnter={() => setOpen(i)}>
-                <button
-                  aria-expanded={open === i}
-                  onClick={(e) => setOpen(open === i && e.detail === 0 ? -1 : i)}
-                >
-                  {m.name}
-                </button>
+                <button aria-expanded={open === i}
+                  onClick={(e) => setOpen(open === i && e.detail === 0 ? -1 : i)}>{m.name}</button>
                 {open === i && <MenuLinks i={i} />}
               </div>
             ))}
           </nav>
-          <div className="tools" onMouseEnter={() => setOpen(-1)}>
-            {searchVisible ? (
-              <SearchBox mini />
-            ) : (
-              <button
-                className="findHome"
-                aria-label="통합검색으로 이동"
-                onClick={() => document.querySelector<HTMLInputElement>('.heroIn input')?.focus()}
-              >
-                <Search size={24} />
-              </button>
-            )}
-            <AlertBell />
-            <SharePage />
-            <button
-              className="hamburger"
-              aria-label="전체메뉴 열기"
-              onClick={() => {
-                setOpen(-1)
-                dialog.current?.showModal()
-              }}
-            >
-              <Menu size={29} />
-            </button>
-          </div>
         </div>
       </header>
       <dialog
@@ -171,7 +143,6 @@ export function Header({ home }: { home: boolean }) {
               <X />
             </button>
           </div>
-          <SearchBox mini />
           <div className="allmenus">
             {menus.map((m, i) => (
               <details key={m.name}>
@@ -208,6 +179,7 @@ export function Footer() {
           <Link href="/intro/phone">전화번호안내</Link>
           <Link href="/intro/location">찾아오시는길</Link>
           <Link href="/guide/sitemap">사이트맵</Link>
+          <a href="/manual/index.html">이용 매뉴얼</a>
           <Link href="/youth">청소년의회</Link>
           <Link href="/design" prefetch={false}>
             디자인 선택

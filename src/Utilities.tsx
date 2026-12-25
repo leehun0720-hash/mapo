@@ -10,13 +10,13 @@ import {
   Search,
   Users,
 } from 'lucide-react'
-import { data, official } from './model'
+import { data, official, orderedMembers } from './model'
 import { Channels } from './Social'
 import { PalettePanel } from './Appearance'
 import { matchMember } from './logic'
 
 const committees = ['의회운영위원회', '행정경제위원회', '보건복지위원회', '도시환경건설위원회']
-const names = data.members.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+const names = orderedMembers
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 export function Utilities({ youth }: { youth: boolean }) {
   const [open, set] = useState('')
@@ -99,7 +99,7 @@ export function Utilities({ youth }: { youth: boolean }) {
                   />
                   <span>
                     {m.name}
-                    <small>{m.district}</small>
+                    <small>{m.district} · {m.party}</small>
                   </span>
                 </Link>
               ))}

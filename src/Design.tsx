@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { Check, ChevronDown, Palette, RotateCcw } from 'lucide-react'
 import Home from './Home'
 import { Header, Footer } from './Shell'
-import { Guide } from './Guide'
 import { Utilities } from './Utilities'
 import type { Entry } from './content'
 import { type Theme, themes } from './themes'
@@ -28,7 +27,6 @@ export function DesignPreview({ initial, posts }: { initial: Theme; posts: Entry
         <Home posts={posts} design={initial} />
       </main>
       <Footer />
-      <Guide />
       {collapsed ? (
         <button type="button" className="showOptions" onClick={() => hide(false)}>
           <Palette size={18} />

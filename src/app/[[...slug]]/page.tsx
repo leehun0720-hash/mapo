@@ -14,6 +14,7 @@ import {
   calendar,
   official,
   disclosures,
+  disclosureGroups,
   getTitle,
   titles,
   infoGroups,
@@ -25,7 +26,6 @@ import Home, { Videos, Gallery } from '../../Home'
 import { Results, Collection, Row } from '../../Search'
 import { MeetingCalendar } from '../../Calendar'
 import { Utilities } from '../../Utilities'
-import { Guide } from '../../Guide'
 import { PostRow, Popup } from '../../Publication'
 import { dateInKorea } from '../../alerts'
 import { Inbox, NotificationProvider } from '../../Notifications'
@@ -54,7 +54,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const member = data.members.find((m) => p === '/member/' + m.id)
   const known = publicPages.has(p) || !!member
   const title =
-    p === '/' ? siteName + ' | 구민과 함께하는 열린 의회' : pageTitle(p) + ' | ' + siteName
+    p === '/' ? siteName + ' | 열정으로 열일하는 열린의회입니다' : pageTitle(p) + ' | ' + siteName
   const description = member
     ? [member.name, member.district, ...member.dongs].join(' ') +
       ' 의원의 소속과 약력, 공식 의원 누리집을 확인하세요.'
@@ -67,7 +67,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     title,
     description,
     alternates: url ? { canonical: url } : undefined,
-    robots: { index: false, follow: true },
+    robots: { index: false, follow: false },
     openGraph: {
       type: 'website',
       title,
@@ -184,7 +184,7 @@ function Disclosure({ path }: { path: string }) {
       </>
     )
   }
-  const group = menus[5].items.find(([, p]) => p === path)?.[0]
+  const group = disclosureGroups.find(([, p]) => p === path)?.[0]
   return (
     <>
       {Object.entries(infoGroups)
@@ -250,7 +250,7 @@ function PageBody({
     return <Profile key={m.id} m={m} pledges={pledges.filter((e) => e.pledge?.member === m.id)} />
   if (p === '/open/tour' || p === '/open/request')
     return <Participation tour={p === '/open/tour'} />
-  if (menus[5].items.some(([, url]) => p === url) || disclosures.some((d) => p === d.path))
+  if (disclosureGroups.some(([, url]) => p === url) || disclosures.some((d) => p === d.path))
     return <Disclosure path={p} />
   if (p === '/news/agenda')
     return (
@@ -415,7 +415,7 @@ export default async function Page({ params, searchParams }: Props) {
     <NotificationProvider seed={updates}>
       <div id="top" data-design={design}>
         <Utilities youth={p === '/youth'} />
-        <Header home={p === '/'} />
+        <Header home={p === '/'} query={p === '/open/search' ? cleanQuery(q) : ''} />
         <main id="content" tabIndex={-1}>
           {p === '/' ? (
             <>
@@ -460,7 +460,6 @@ export default async function Page({ params, searchParams }: Props) {
           )}
         </main>
         <Footer />
-        <Guide />
       </div>
     </NotificationProvider>
   )

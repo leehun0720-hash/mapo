@@ -69,3 +69,20 @@ test('선출유형별 차트에서 해당 의원만 찾는다', () => {
   assert.equal(data.members.filter((m) => matchMember(m, '지역구')).length, 17)
   assert.equal(data.members.filter((m) => matchMember(m, '비례대표')).length, 2)
 })
+
+
+test('의원 표시 순서: 의장, 민주당, 국민의힘 / 상임위 위원장 우선', async () => {
+  const { orderMembers } = await import('../src/logic.ts')
+  const roster = orderMembers(data.members)
+  assert.equal(roster.length, 19)
+  assert.equal(roster[0].role, '의장')
+  assert.equal(new Set(roster.map(m => m.id)).size, 19)
+  const parties = roster.slice(1).map(m => m.party)
+  assert.ok(parties.lastIndexOf('더불어민주당') < parties.indexOf('국민의힘'))
+  for (const c of ['의회운영위원회','행정경제위원회','보건복지위원회','도시환경건설위원회']) {
+    const members = orderMembers(data.members.filter(m => m.committees.includes(c)), c)
+    assert.equal(members[0].role, c + ' 위원장')
+    const p = members.slice(1).map(m => m.party)
+    assert.ok(p.lastIndexOf('더불어민주당') < p.indexOf('국민의힘') || !p.includes('국민의힘'))
+  }
+})

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import shapes from './dongs.json'
 import { areas, district, data } from './model'
-import { matchMember } from './logic'
+import { matchMember, orderMembers } from './logic'
 
 const labels: Record<string, number[]> = {
   상암동: [151, 150],
@@ -88,15 +88,15 @@ export function DistrictMap({ value, select }: { value: string; select: (d: stri
   )
 }
 
-const ordered = data.members.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+const ordered = orderMembers(data.members)
 export function Neighborhood() {
   const [filter, setFilter] = useState('지역구별')
   const [area, setArea] = useState('가선거구')
   const [word, setWord] = useState('')
   const [index, show] = useState(0)
-  const list = ordered.filter((m) =>
+  const list = orderMembers(ordered.filter((m) =>
     word.trim() ? matchMember(m, word) : filter === '인명별' || m.district === area,
-  )
+  ), filter === '위원회별' ? word : undefined)
   const m = list[index]
   const region = m?.district || ''
   const [auto, cycle] = useState(false)
