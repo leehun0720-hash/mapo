@@ -15,7 +15,7 @@ const ITEMS = [
   { href: "/rules", label: "점검 기준 설정", no: "04" },
   { href: "/exports", label: "결과 내려받기", no: "05" },
   { href: "/tools", label: "검사 도구", no: "06" },
-  { href: "/program", label: "사업 · 견적", no: "07" },
+  { href: "/program", label: "사업 안내", no: "07" },
   { href: "/readiness", label: "운영 준비 점검", no: "08" },
   { href: "/help", label: "사용 안내", no: "?" },
 ];

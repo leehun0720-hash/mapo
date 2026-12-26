@@ -6,10 +6,9 @@ import type { Action, Disposition, Issue, IssueStatus, Rules } from "@/lib/types
 import { ISSUES } from "@/data/issues";
 import { CLUSTERS, docById } from "@/data/docs";
 import { DEFAULT_RULES } from "@/data/rules";
-import { DEFAULT_ASSUMPTIONS, DEFAULT_MONTH_PLAN, DEFAULT_ROLES, type Assumptions, type CostRole, type MonthPlan } from "@/lib/quote";
 import type { RiskStatus, WbsStatus } from "@/data/business";
 
-// Vercel(서버리스)에는 DB가 없으므로 승인·규칙·사업 워크북 상태는 브라우저 localStorage에 둔다.
+// Vercel(서버리스)에는 DB가 없으므로 승인·규칙·사업 진행 상태는 브라우저 localStorage에 둔다.
 // 파일럿 단계에서는 API(POST /issues/{id}/decision 등)로 대체한다 (구성명세서 9장).
 
 export interface Decision {
@@ -40,10 +39,7 @@ interface State {
   rulesHistory: { at: string; by: string; field: keyof Rules; summary: string }[];
   canonicalOverrides: Record<number, { docId: number; by: string; at: string }>;
   vendorToken: string | null;
-  // 사업 워크북(견적 xlsx) 상태
-  assumptions: Assumptions;
-  roles: CostRole[];
-  monthPlan: MonthPlan[];
+  // 사업 진행 상태
   wbsStatus: Record<string, WbsStatus>;
   riskStatus: Record<string, RiskStatus>;
   gateChecked: Record<string, boolean>;
@@ -66,10 +62,6 @@ interface State {
   resetRules: () => void;
   setCanonical: (clusterId: number, docId: number) => void;
   issueVendorToken: () => string;
-  setAssumptions: (a: Partial<Assumptions>) => void;
-  setRoles: (roles: CostRole[]) => void;
-  setMonthPlan: (plan: MonthPlan[]) => void;
-  resetWorkbook: () => void;
   setWbsStatus: (id: string, s: WbsStatus) => void;
   setRiskStatus: (id: string, s: RiskStatus) => void;
   toggleGate: (id: string) => void;
@@ -91,9 +83,6 @@ export const useStore = create<State>()(
       rulesHistory: [],
       canonicalOverrides: {},
       vendorToken: null,
-      assumptions: DEFAULT_ASSUMPTIONS,
-      roles: DEFAULT_ROLES,
-      monthPlan: DEFAULT_MONTH_PLAN,
       wbsStatus: {},
       riskStatus: {},
       gateChecked: {},
@@ -178,10 +167,6 @@ export const useStore = create<State>()(
         set({ vendorToken: t });
         return t;
       },
-      setAssumptions: (a) => set((s) => ({ assumptions: { ...s.assumptions, ...a } })),
-      setRoles: (roles) => set({ roles }),
-      setMonthPlan: (plan) => set({ monthPlan: plan }),
-      resetWorkbook: () => set({ assumptions: DEFAULT_ASSUMPTIONS, roles: DEFAULT_ROLES, monthPlan: DEFAULT_MONTH_PLAN }),
       setWbsStatus: (id, st) => set((s) => ({ wbsStatus: { ...s.wbsStatus, [id]: st } })),
       setRiskStatus: (id, st) => set((s) => ({ riskStatus: { ...s.riskStatus, [id]: st } })),
       toggleGate: (id) => set((s) => ({ gateChecked: { ...s.gateChecked, [id]: !s.gateChecked[id] } })),
@@ -196,9 +181,6 @@ export const useStore = create<State>()(
           rulesHistory: [],
           canonicalOverrides: {},
           vendorToken: null,
-          assumptions: DEFAULT_ASSUMPTIONS,
-          roles: DEFAULT_ROLES,
-          monthPlan: DEFAULT_MONTH_PLAN,
           wbsStatus: {},
           riskStatus: {},
           gateChecked: {},
@@ -210,14 +192,13 @@ export const useStore = create<State>()(
       name: "mapo-hygiene-v1",
       // 이전 버전 저장소에 없는 필드는 기본값으로 채운다
       merge: (persisted, current) => {
-        const p = (persisted ?? {}) as Partial<State>;
+        const p = { ...(persisted as Partial<State> | null) } as Partial<State> & Record<string, unknown>;
+        // 삭제한 견적 계산기가 이 브라우저에 남긴 값은 버린다
+        for (const key of ["assumptions", "roles", "monthPlan"]) delete p[key];
         return {
           ...current,
           ...p,
           rules: { ...current.rules, ...(p.rules ?? {}) },
-          assumptions: { ...current.assumptions, ...(p.assumptions ?? {}) },
-          roles: p.roles?.length ? p.roles : current.roles,
-          monthPlan: p.monthPlan?.length === 12 ? p.monthPlan : current.monthPlan,
         };
       },
     },

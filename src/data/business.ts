@@ -1,4 +1,4 @@
-// 「TenAI ContentCare 사업·개발·검수·운영 통합 기획서」(2026-09-21)와 「사업운영_견적.xlsx」의 내용.
+// 「TenAI ContentCare 사업·개발·검수·운영 통합 기획서」(2026-09-21)의 내용.
 // 가격·목표·인력·일정은 사업설계 가정이며 시장단가·수주 약정이 아니다.
 
 export const PRODUCT_NAME = "TenAI ContentCare";
