@@ -7,7 +7,11 @@
 .revisedMast .globalSearch .searchbox {max-width:none; margin:0; padding:4px; height:48px; border:1px solid var(--edge); border-radius:28px; background:white;}
 .revisedMast .globalSearch .searchbox input {min-width:0; font-size:16px; padding:0 14px; height:40px;}
 .revisedMast .globalSearch .searchbox button {width:44px; height:40px; flex:none; border-radius:22px;}
-.revisedMast .globalSearch .direct {display:grid; max-width:none; width:100%; z-index:45; background:white;}
+/* The suggestion list is a separate navigation element, not the fixed-height main menu. */
+[data-design] .revisedMast .globalSearch .direct {display:grid; grid-template-columns:minmax(0,1fr); height:auto; max-height:min(380px,55dvh); max-width:none; width:100%; justify-content:stretch; align-items:stretch; z-index:45; background:white;}
+.revisedMast .globalSearch .direct a {min-width:0; width:100%; justify-content:flex-start;}
+.revisedMast .globalSearch .direct span {min-width:0; white-space:normal; overflow-wrap:anywhere;}
+.revisedMast .globalSearch .direct a:last-child {justify-content:space-between;}
 #top .revisedMast .tools {grid-area:tools; height:auto; gap:8px; justify-self:end;}
 #top .revisedMast .askGuide {position:static; inset:auto; width:auto; min-width:132px; min-height:48px; height:auto; padding:10px 15px; border-radius:14px; font-size:17px; font-weight:800; gap:8px; justify-content:center; color:var(--contrast); background:var(--accent); box-shadow:none; white-space:nowrap;}
 #top .revisedMast .askGuide svg {width:25px; height:25px; flex:none;}
@@ -32,13 +36,15 @@
  #top .revisedMast .tools {gap:4px;}
 }
 @media (max-width:980px) {
- [data-design] .revisedMast .headrow {grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"logo tools" "search search"; padding-block:8px; row-gap:8px;}
+ [data-design] .revisedMast .headrow {grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"logo tools" "search search"; padding-block:8px; row-gap:8px; position:relative;}
  [data-design] .revisedMast .revisedNav {display:none;}
  .revisedMast .globalSearch .searchbox {height:41px;}
  .revisedMast .globalSearch .searchbox button,.revisedMast .globalSearch .searchbox input {height:34px;}
  #top .revisedMast .askGuide {min-width:105px; min-height:42px; font-size:14px; padding:8px; gap:5px;}
  #top .revisedMast .askGuide svg {width:20px;height:20px;}
- .revisedMast .tools .shareTrigger {display:none;}
+ /* Keep page sharing reachable on compact screens without crowding the logo row. */
+ .revisedMast .globalSearch {width:calc(100% - 48px); justify-self:start;}
+ #top .revisedMast .tools .shareTrigger {display:flex; position:absolute; bottom:8px; right:0; width:42px; height:41px; border:1px solid var(--edge); border-radius:12px;}
 }
 @media (max-width:480px) {
  [data-design] .revisedMast .headrow.wrap {width:calc(100% - 22px);}
@@ -52,3 +58,7 @@
  #top .revisedMast .guide {inset:12px 8px auto; width:calc(100% - 16px); max-height:calc(100dvh - 24px);}
  #top .revisedMast .chat {height:min(700px,calc(100dvh - 24px));}
 }
+
+/* Keep expanded utility menus above the revised sticky masthead (z-index 30).
+   Elevate only while a panel is open, so the masthead otherwise remains unchanged. */
+[data-design] .utility:has(.utility-panel) {z-index:40;}
