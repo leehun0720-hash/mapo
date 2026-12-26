@@ -32,14 +32,14 @@ export async function pushKeys() {
   }
   return keys
 }
-async function devices() {
-  const f = await loadFile(deviceFile)
+async function devices(forUpdate = false) {
+  const f = await loadFile(deviceFile, forUpdate)
   const all: Device[] = f ? decode(f.data) : []
   return { all, etag: f?.etag }
 }
 async function modify(change: (current: Device[]) => Device[]) {
   for (let retry = 0; ; retry++) {
-    const { all, etag } = await devices()
+    const { all, etag } = await devices(true)
     const updated = change(all.filter((d) => d.expires > Date.now()))
     if (updated.length > 500)
       throw new Problem('기기 알림 등록 한도에 도달했습니다. 누리집 알림함을 이용해 주세요.', 503)

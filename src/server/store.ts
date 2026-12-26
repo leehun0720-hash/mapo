@@ -1,4 +1,4 @@
-import { put, get, del } from '@vercel/blob'
+import { put, get, del, head, BlobNotFoundError } from '@vercel/blob'
 import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises'
 import path from 'node:path'
 import { randomUUID, createHash, randomBytes, createCipheriv, createDecipheriv } from 'node:crypto'
@@ -20,12 +20,27 @@ function local(name: string) {
   return path.join(folder, name)
 }
 const hash = (b: Buffer) => createHash('sha256').update(b).digest('hex')
-export async function loadFile(name: string) {
+// Pass forUpdate when the result will be written back. The ETag of a download can differ from the
+// stored one, so conditional writes need the value from head(). Reading it first keeps this safe:
+// a change in between makes the write fail instead of being overwritten.
+export async function loadFile(name: string, forUpdate = false) {
   if (cloud) {
-    const obj = await get('content/' + name, { access: 'private', useCache: false })
+    const pathname = 'content/' + name
+    let etag = ''
+    if (forUpdate)
+      try {
+        etag = (await head(pathname)).etag
+      } catch (e) {
+        if (e instanceof BlobNotFoundError) return null
+        throw e
+      }
+    const obj = await get(pathname, { access: 'private', useCache: false })
     if (!obj) return null
     if (obj.statusCode !== 200) throw new Error('storage')
-    return { data: Buffer.from(await new Response(obj.stream).arrayBuffer()), etag: obj.blob.etag }
+    return {
+      data: Buffer.from(await new Response(obj.stream).arrayBuffer()),
+      etag: etag || obj.blob.etag,
+    }
   }
   try {
     const data = await readFile(local(name))
@@ -93,8 +108,8 @@ const defaults = (): State => ({
   },
   secret: '',
 })
-export async function read() {
-  const f = await loadFile('state.json')
+export async function read(forUpdate = false) {
+  const f = await loadFile('state.json', forUpdate)
   const state: State = f ? { ...defaults(), ...JSON.parse(f.data.toString()) } : defaults()
   return { state, etag: f?.etag }
 }
@@ -124,13 +139,13 @@ export async function published() {
     return []
   }
 }
-async function usage() {
-  const f = await loadFile('usage.json')
+async function usage(forUpdate = false) {
+  const f = await loadFile('usage.json', forUpdate)
   const current = f && JSON.parse(f.data.toString())
   return { day: today(), used: current?.day === today() ? Number(current.used) : 0, etag: f?.etag }
 }
 export async function takeCredit(limit: number) {
-  const { day, used, etag } = await usage()
+  const { day, used, etag } = await usage(true)
   if (used >= limit) return false
   await write(
     'usage.json',

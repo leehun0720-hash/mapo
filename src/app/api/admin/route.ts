@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
       await signOutAll(req)
       return session(req, {}, null)
     }
-    const { state, etag } = await read()
+    const { state, etag } = await read(true)
     const revision = field('revision')
     if (revision !== state.revision)
       throw new Problem('정보가 변경되었습니다. 새로고침 후 다시 시도하세요.', 409)

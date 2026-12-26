@@ -19,8 +19,8 @@ export const clientIp = (req: NextRequest) =>
   process.env.VERCEL
     ? req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for')?.split(',')[0].trim() || '-'
     : 'local'
-async function load() {
-  const f = await loadFile(file)
+async function load(forUpdate = false) {
+  const f = await loadFile(file, forUpdate)
   if (!f) return { vault: emptyVault(), etag: undefined }
   let vault = emptyVault()
   try {
@@ -35,7 +35,7 @@ async function load() {
 const busy = () => new Problem('요청이 많습니다. 잠시 후 다시 시도하세요.', 429)
 async function change<T>(edit: (v: Vault, now: number) => { vault?: Vault; result: T }) {
   for (let retry = 0; retry < 5; retry++) {
-    const { vault, etag } = await load()
+    const { vault, etag } = await load(true)
     const now = Date.now()
     const next = edit(prune(vault, now), now)
     if (!next.vault) return next.result
@@ -49,6 +49,7 @@ async function change<T>(edit: (v: Vault, now: number) => { vault?: Vault; resul
     }
   }
   // Refuse rather than let an attempt through uncounted.
+  console.error('Access record could not be saved after retries')
   throw busy()
 }
 const event = (req: NextRequest, kind: AccessKind, now: number) => ({
