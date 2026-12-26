@@ -15,15 +15,13 @@ export interface Product {
   price: string;
   duration: string;
   scope: string;
-  revenueType: string;
-  sellNow: boolean;
 }
 
 export const PRODUCTS: Product[] = [
-  { key: "diagnose", name: "Diagnose · 유료 진단", price: "800~1,500만원", duration: "2주", scope: "1개 사이트, 제공/승인 자료 200건 표본, 인터뷰 3회, 기준선·위험 목록·본사업 범위안. 게시 변경 없음", revenueType: "컨설팅/진단 용역", sellNow: true },
-  { key: "pilot", name: "Pilot · 파일럿", price: "2,500~5,000만원", duration: "6~8주", scope: "3개 부서 이내·200건·구조화 50건, 로컬 앱 시연, 독립 검수, 전후 비교. 고객 CMS 자동 게시 제외", revenueType: "제한 범위 실증 용역", sellNow: true },
-  { key: "build", name: "Build SI · 본사업", price: "6,000만원~1.2억원", duration: "8~12주 이후 협의", scope: "예시: 5,000 URL 목록화 + 정비 1,000건 + HTML 템플릿 5종 + CMS 1종. MVP 확장 개발 필요", revenueType: "구축/데이터 정비 용역", sellNow: false },
-  { key: "care", name: "Care · 월간 운영", price: "월 150~400만원", duration: "연간 계약 권고", scope: "예시 월 250만원: 정비 40건·원격지원 8시간·월간 보고 1회. API/인프라 예산 상한 별도", revenueType: "운영 서비스/유지관리", sellNow: false },
+  { key: "diagnose", name: "Diagnose · 유료 진단", price: "800~1,500만원", duration: "2주", scope: "1개 사이트, 제공/승인 자료 200건 표본, 인터뷰 3회, 기준선·위험 목록·본사업 범위안. 게시 변경 없음" },
+  { key: "pilot", name: "Pilot · 파일럿", price: "2,500~5,000만원", duration: "6~8주", scope: "3개 부서 이내·200건·구조화 50건, 로컬 앱 시연, 독립 검수, 전후 비교. 고객 CMS 자동 게시 제외" },
+  { key: "build", name: "Build SI · 본사업", price: "6,000만원~1.2억원", duration: "8~12주 이후 협의", scope: "예시: 5,000 URL 목록화 + 정비 1,000건 + HTML 템플릿 5종 + CMS 1종. MVP 확장 개발 필요" },
+  { key: "care", name: "Care · 월간 운영", price: "월 150~400만원", duration: "연간 계약 권고", scope: "예시 월 250만원: 정비 40건·원격지원 8시간·월간 보고 1회. API/인프라 예산 상한 별도" },
 ];
 
 export const WORK_UNITS = "「문서 1건」은 독립 URL 또는 CMS 게시물 1개. 첨부파일 1개, 스캔 1페이지, 표 1개, 언어 1종, 템플릿 1종, CMS 커넥터 1종은 별도 단위. 정비 대상 추가·검토 반복·다국어·기관 승인 대기는 자동 포함하지 않음. 기본 수정 2회.";
@@ -112,52 +110,6 @@ export const OPEN_GATES: Gate[] = [
 ];
 
 export const PILOT_MIN_CONDITIONS = ["고객 1곳, 별도 설치", "민감정보를 제외한 승인된 200건 이내 자료", "운영 사이트 쓰기 권한 없음", "소관 부서 검토자 지정", "목적·보존·반출 합의", "실패/한계가 표시된 결과보고"];
-
-export interface Risk {
-  id: string;
-  risk: string;
-  priority: "높음" | "보통";
-  owner: string;
-  response: string;
-  evidence: string;
-}
-
-export const RISKS: Risk[] = [
-  { id: "R01", risk: "무단 수집·반출", priority: "높음", owner: "보안/고객", response: "서면 범위 승인, 기본 차단, 승인 IP/도메인", evidence: "승인서" },
-  { id: "R02", risk: "공공 기록 자동 삭제", priority: "높음", owner: "기록 담당", response: "현행 제외와 보존·폐기를 분리; MVP 삭제 없음", evidence: "처분 결정서" },
-  { id: "R03", risk: "수수료·기한 환각", priority: "높음", owner: "소관 부서", response: "원문 근거·정본대조·독립 검수, null 허용", evidence: "원문/검토 기록" },
-  { id: "R04", risk: "CMS 변경 장애", priority: "높음", owner: "CMS 협력사", response: "스테이징, 버전 잠금, 백업, 소량 배포, 복구", evidence: "복구 시험" },
-  { id: "R05", risk: "승인 지연·무한 정비", priority: "높음", owner: "PM/고객", response: "주당 검토량·응답 기한·2회 수정·초과단가", evidence: "SOW/변경요청" },
-  { id: "R06", risk: "저가 수주·수금 지연", priority: "높음", owner: "대표", response: "인일 원가·예비비·단계 수금·최소 현금 확보", evidence: "원가/현금표" },
-  { id: "R07", risk: "개인정보 탐지 누락", priority: "높음", owner: "개인정보 책임", response: "수동 표본·전문 DLP, 민감 자료 배제", evidence: "누락 평가" },
-  { id: "R08", risk: "상용 파서·모델 라이선스", priority: "보통", owner: "기술/법무", response: "버전별 SBOM·상업/재배포 조건 확인", evidence: "라이선스 대장" },
-  { id: "R09", risk: "운영형 과대 약속", priority: "높음", owner: "영업/PM", response: "MVP·본사업 기능과 검수 현황을 제안서 구분", evidence: "기능 매트릭스" },
-  { id: "R10", risk: "제품 핵심 코드 권리", priority: "보통", owner: "법무/대표", response: "기존 IP·고객 결과물·개선코드 권리 별도 합의", evidence: "권리 부속서" },
-];
-export type RiskStatus = "대기" | "대응중" | "닫힘" | "수용";
-export const RISK_STATUSES: RiskStatus[] = ["대기", "대응중", "닫힘", "수용"];
-
-export interface InterviewQ {
-  id: string;
-  topic: string;
-  question: string;
-  evidence: string;
-}
-
-export const INTERVIEW: InterviewQ[] = [
-  { id: "I01", topic: "고객/수요", question: "지금 잘못된 안내 때문에 발생하는 업무와 실제 사례는?", evidence: "담당 부서·발생량·원문 증빙" },
-  { id: "I02", topic: "구매", question: "최종 승인자·예산 담당자·계약 방식·의사결정 시점은?", evidence: "예산 확정과 제안 단계를 구분" },
-  { id: "I03", topic: "범위", question: "사이트·도메인·게시판·문서 건수와 언어별 범위는?", evidence: "페이지와 첨부파일/스캔 페이지 별도" },
-  { id: "I04", topic: "접근", question: "관리 권한·API·CMS 공급사·스테이징 환경은?", evidence: "서면 승인과 기존 계약 확인" },
-  { id: "I05", topic: "보안", question: "자료 분류·외부 AI 반출·공급자 저장·재학습 조건은?", evidence: "개인정보/보안 책임자 서명" },
-  { id: "I06", topic: "보존", question: "공개 중단·검색 제외·보존·폐기 판단 주체는?", evidence: "기록물/개인정보 보존 규칙" },
-  { id: "I07", topic: "정본", question: "기관명·부서·수수료·기간·법령의 공식 정본은?", evidence: "시행일·개정이력·정본 담당" },
-  { id: "I08", topic: "검수", question: "부서별 주당 검토 가능 건수·검토 기한은?", evidence: "승인 대기 병목/초과 견적" },
-  { id: "I09", topic: "성과", question: "현행 오류율·갱신 시간·민원 재문의의 기준선은?", evidence: "없으면 진단 단계에서 측정" },
-  { id: "I10", topic: "운영", question: "변경량·서비스 시간·장애 대응·예산·종료 조건은?", evidence: "월 정비량/인프라/API 상한" },
-];
-
-export const QUALIFICATION_RULE = "고객이 「AI가 알아서 수정하라」고 하면서 승인 담당자를 지정하지 않거나, CMS 운영사의 협력이 없고, 보안·자료 제공 권한이 해결되지 않았다면 본사업 고정가 견적을 보류합니다. 담당자 없는 정비 사업은 납품 완료를 판정할 수 없습니다.";
 
 export const RACI: { task: string; a: string; r: string; c: string }[] = [
   { task: "사업범위·일정·검수", a: "고객 PM", r: "TenAI PM", c: "계약·부서 책임자" },

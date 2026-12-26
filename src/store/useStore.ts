@@ -6,7 +6,7 @@ import type { Action, Disposition, Issue, IssueStatus, Rules } from "@/lib/types
 import { ISSUES } from "@/data/issues";
 import { CLUSTERS, docById } from "@/data/docs";
 import { DEFAULT_RULES } from "@/data/rules";
-import type { RiskStatus, WbsStatus } from "@/data/business";
+import type { WbsStatus } from "@/data/business";
 
 // Vercel(서버리스)에는 DB가 없으므로 승인·규칙·사업 진행 상태는 브라우저 localStorage에 둔다.
 // 파일럿 단계에서는 API(POST /issues/{id}/decision 등)로 대체한다 (구성명세서 9장).
@@ -41,9 +41,7 @@ interface State {
   vendorToken: string | null;
   // 사업 진행 상태
   wbsStatus: Record<string, WbsStatus>;
-  riskStatus: Record<string, RiskStatus>;
   gateChecked: Record<string, boolean>;
-  interviewAnswers: Record<string, string>;
   pilotConditions: Record<number, boolean>;
 
   setReviewer: (name: string) => void;
@@ -63,9 +61,7 @@ interface State {
   setCanonical: (clusterId: number, docId: number) => void;
   issueVendorToken: () => string;
   setWbsStatus: (id: string, s: WbsStatus) => void;
-  setRiskStatus: (id: string, s: RiskStatus) => void;
   toggleGate: (id: string) => void;
-  setInterviewAnswer: (id: string, text: string) => void;
   togglePilotCondition: (i: number) => void;
   resetAll: () => void;
 }
@@ -84,9 +80,7 @@ export const useStore = create<State>()(
       canonicalOverrides: {},
       vendorToken: null,
       wbsStatus: {},
-      riskStatus: {},
       gateChecked: {},
-      interviewAnswers: {},
       pilotConditions: {},
 
       setReviewer: (name) => set({ reviewer: name }),
@@ -168,9 +162,7 @@ export const useStore = create<State>()(
         return t;
       },
       setWbsStatus: (id, st) => set((s) => ({ wbsStatus: { ...s.wbsStatus, [id]: st } })),
-      setRiskStatus: (id, st) => set((s) => ({ riskStatus: { ...s.riskStatus, [id]: st } })),
       toggleGate: (id) => set((s) => ({ gateChecked: { ...s.gateChecked, [id]: !s.gateChecked[id] } })),
-      setInterviewAnswer: (id, text) => set((s) => ({ interviewAnswers: { ...s.interviewAnswers, [id]: text } })),
       togglePilotCondition: (i) => set((s) => ({ pilotConditions: { ...s.pilotConditions, [i]: !s.pilotConditions[i] } })),
       resetAll: () =>
         set({
@@ -182,9 +174,7 @@ export const useStore = create<State>()(
           canonicalOverrides: {},
           vendorToken: null,
           wbsStatus: {},
-          riskStatus: {},
           gateChecked: {},
-          interviewAnswers: {},
           pilotConditions: {},
         }),
     }),

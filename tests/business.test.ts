@@ -3,7 +3,7 @@ import { ISSUES } from "@/data/issues";
 import { DOCS, docById } from "@/data/docs";
 import { buildManifest, knowledgeJsonl, listConflicts, protectCell, redirectMapCsv, versionConflict } from "@/lib/exports";
 import { ticketRows } from "@/lib/tickets";
-import { REQUIREMENTS, OPEN_GATES, RISKS, INTERVIEW, WBS } from "@/data/business";
+import { REQUIREMENTS, OPEN_GATES, WBS } from "@/data/business";
 
 describe("REQ07 승인 후 원문 변경 → 적용 거부", () => {
   const f1 = ISSUES.find((i) => i.fixtureId === "F1")!;
@@ -52,11 +52,9 @@ describe("승인 지식 JSONL", () => {
 });
 
 describe("워크북 데이터 무결성", () => {
-  it("REQ 16 · 관문 9 · 위험 10 · 인터뷰 10 · WBS 14", () => {
+  it("REQ 16 · 관문 9 · WBS 14", () => {
     expect(REQUIREMENTS).toHaveLength(16);
     expect(OPEN_GATES).toHaveLength(9);
-    expect(RISKS).toHaveLength(10);
-    expect(INTERVIEW).toHaveLength(10);
     expect(WBS).toHaveLength(14);
     expect(WBS.filter((w) => w.extra).map((w) => w.id)).toEqual(["W09", "W10", "W11"]);
   });

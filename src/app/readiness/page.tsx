@@ -5,7 +5,6 @@ import { useStore } from "@/store/useStore";
 import { PageHeader } from "@/components/ui";
 import {
   APP_SCOPE_SENTENCE,
-  INTERVIEW,
   MVP_BOUNDARY,
   OPEN_GATES,
   PILOT_MIN_CONDITIONS,
@@ -13,8 +12,6 @@ import {
   RACI,
   RELEASE_STATUS,
   REQUIREMENTS,
-  RISKS,
-  RISK_STATUSES,
   SLA,
   THREE_LAYERS,
   type ReqStatus,
@@ -31,10 +28,6 @@ export default function ReadinessPage() {
   const mounted = useMounted();
   const gateChecked = useStore((s) => s.gateChecked);
   const toggleGate = useStore((s) => s.toggleGate);
-  const riskStatus = useStore((s) => s.riskStatus);
-  const setRiskStatus = useStore((s) => s.setRiskStatus);
-  const answers = useStore((s) => s.interviewAnswers);
-  const setAnswer = useStore((s) => s.setInterviewAnswer);
   const pilot = useStore((s) => s.pilotConditions);
   const togglePilot = useStore((s) => s.togglePilotCondition);
 
@@ -43,7 +36,6 @@ export default function ReadinessPage() {
   const counts = REQUIREMENTS.reduce<Record<string, number>>((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {});
   const gatesDone = OPEN_GATES.filter((g) => gateChecked[g.id]).length;
   const pilotDone = PILOT_MIN_CONDITIONS.filter((_, i) => pilot[i]).length;
-  const answered = INTERVIEW.filter((q) => (answers[q.id] ?? "").trim()).length;
 
   return (
     <div className="pb-10">
@@ -125,50 +117,6 @@ export default function ReadinessPage() {
                 <li key={n}><b>{n}</b> — {d}</li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="card p-4">
-          <div className="eyebrow">RISK REGISTER</div>
-          <h2 className="font-semibold mb-1">위험등록부 — 출시 전에 닫을 항목</h2>
-          <p className="text-[12px] text-muted mb-2">모든 위험을 0으로 만들었다는 선언 대신 미결 위험의 책임자·수용 승인·대응 기한을 남긴다.</p>
-          <div className="overflow-x-auto">
-            <table className="tbl">
-              <thead><tr><th>ID</th><th>위험</th><th>우선</th><th>책임자</th><th>대응</th><th>완료 증빙</th><th>상태</th></tr></thead>
-              <tbody>
-                {RISKS.map((r) => (
-                  <tr key={r.id}>
-                    <td className="mono">{r.id}</td>
-                    <td className="font-medium whitespace-nowrap">{r.risk}</td>
-                    <td><span className={`chip ${r.priority === "높음" ? "text-high border-high/50" : ""}`}>{r.priority}</span></td>
-                    <td className="text-[12px] whitespace-nowrap">{r.owner}</td>
-                    <td className="text-[12px]">{r.response}</td>
-                    <td className="text-[12px]">{r.evidence}</td>
-                    <td>
-                      <select className="input" value={riskStatus[r.id] ?? "대기"} onChange={(e) => setRiskStatus(r.id, e.target.value as (typeof RISK_STATUSES)[number])} aria-label={`${r.id} 상태`}>
-                        {RISK_STATUSES.map((s) => <option key={s}>{s}</option>)}
-                      </select>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="card p-4">
-          <div className="eyebrow">DISCOVERY</div>
-          <h2 className="font-semibold mb-1">첫 미팅 질문지 (계약 전 확인) — 답변 {answered} / {INTERVIEW.length}</h2>
-          <p className="text-[12px] text-muted mb-2">무상 상담에서는 범위·담당자만 확인하고, 전수 진단·정본 판정·과업지시서 작성은 유료 과업으로 전환한다. 답변 미확정이면 계약 범위와 비용 확정을 보류한다.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            {INTERVIEW.map((q) => (
-              <div key={q.id} className="border border-border rounded-lg p-3">
-                <div className="text-[12px] text-muted"><span className="mono">{q.id}</span> · {q.topic}</div>
-                <div className="text-[13px] font-medium mt-0.5">{q.question}</div>
-                <textarea className="input mt-2 h-16" placeholder="고객 답변 (미입력)" value={answers[q.id] ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} aria-label={q.question} />
-                <div className="text-[11px] text-muted mt-1">필요 증빙: {q.evidence}</div>
-              </div>
-            ))}
           </div>
         </section>
 

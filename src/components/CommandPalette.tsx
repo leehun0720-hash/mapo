@@ -26,7 +26,7 @@ const PAGES: Hit[] = [
   { kind: "화면", title: "결과 내려받기", sub: "tickets.xlsx · manifest.json · sitemap.xml", href: "/exports" },
   { kind: "화면", title: "검사 도구", sub: "URL 정규화 · 개인정보 · title 규칙", href: "/tools" },
   { kind: "화면", title: "사업 안내", sub: "상품 4종 · 90일 WBS · 수행 프로세스", href: "/program" },
-  { kind: "화면", title: "운영 준비 점검", sub: "요구검수 16 · 오픈 관문 9 · 위험 10 · 첫 미팅 질문 10", href: "/readiness" },
+  { kind: "화면", title: "운영 준비 점검", sub: "요구검수 16 · 오픈 관문 9 · 역할·책임 · 품질 목표", href: "/readiness" },
   { kind: "화면", title: "사용 안내", sub: "사용법 · 승인 5원칙 · 용어집", href: "/help" },
 ];
 

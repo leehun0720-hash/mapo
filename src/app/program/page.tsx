@@ -3,7 +3,7 @@
 import { useMounted } from "@/lib/useMounted";
 import { useStore } from "@/store/useStore";
 import { PageHeader } from "@/components/ui";
-import { EXCLUDED_TASKS, ONE_SENTENCE, PROCESS_STEPS, PRODUCTS, PRODUCT_NAME, PRODUCT_TAGLINE, QUALIFICATION_RULE, WBS, WBS_STATUSES, WORK_UNITS } from "@/data/business";
+import { EXCLUDED_TASKS, ONE_SENTENCE, PROCESS_STEPS, PRODUCTS, PRODUCT_NAME, PRODUCT_TAGLINE, WBS, WBS_STATUSES, WORK_UNITS } from "@/data/business";
 
 export default function ProgramPage() {
   const mounted = useMounted();
@@ -22,7 +22,6 @@ export default function ProgramPage() {
         <section className="card p-4">
           <div className="eyebrow">ONE SENTENCE</div>
           <p className="serif text-[15px] mt-1">“{ONE_SENTENCE}”</p>
-          <p className="text-[12px] text-muted mt-2">{QUALIFICATION_RULE}</p>
         </section>
 
         <section className="card p-4">
@@ -30,19 +29,17 @@ export default function ProgramPage() {
           <h2 className="font-semibold mb-2">상품 4종 — 진단 → 파일럿 → SI 정비·연동 → 월간 운영</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2">
             {PRODUCTS.map((p) => (
-              <div key={p.key} className={`border rounded-lg p-3 ${p.sellNow ? "border-accent" : "border-border"}`}>
+              <div key={p.key} className="border border-border rounded-lg p-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="font-medium">{p.name}</div>
-                  <span className="chip">{p.sellNow ? "지금 판매" : "구축·검증 후"}</span>
                 </div>
                 <div className="mono text-[12px] mt-1">{p.price} · {p.duration}</div>
                 <p className="text-[12px] text-muted mt-1">{p.scope}</p>
-                <p className="text-[11px] text-muted mt-1">매출 성격: {p.revenueType}</p>
               </div>
             ))}
           </div>
           <p className="text-[12px] mt-3">{WORK_UNITS}</p>
-          <p className="text-[12px] text-muted mt-1">제외 과업(별도 견적): {EXCLUDED_TASKS.join(" · ")}. 무료 예비상담을 무료 전수진단으로 확장하지 않는다. 모든 금액 VAT 제외.</p>
+          <p className="text-[12px] text-muted mt-1">제외 과업(별도 견적): {EXCLUDED_TASKS.join(" · ")}. 모든 금액 VAT 제외.</p>
         </section>
 
         <section className="card p-4">
