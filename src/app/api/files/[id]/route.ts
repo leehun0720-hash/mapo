@@ -6,7 +6,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   try {
     const id = (await params).id
     const e = (await read()).state.entries.find((e) => e.id === id)
-    if (!e?.file || (statusOf(e) !== '공개' && !signedIn(req)))
+    if (!e?.file || (statusOf(e) !== '공개' && !(await signedIn(req))))
       return json({ error: '파일이 없습니다.' }, 404)
     const f = await loadFile(e.file.key)
     if (!f) return json({ error: '파일이 없습니다.' }, 404)

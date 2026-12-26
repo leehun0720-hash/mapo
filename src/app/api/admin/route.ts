@@ -1,5 +1,6 @@
 import { editTask, announcement, validDay } from '../../../server/office'
 import { notify } from '../../../server/push'
+import { accessView, signIn, signOut, signOutAll } from '../../../server/access'
 import { after, type NextRequest } from 'next/server'
 import { randomUUID } from 'node:crypto'
 import sharp from 'sharp'
@@ -18,6 +19,8 @@ import {
 import {
   session,
   signedIn,
+  newTicket,
+  ticketId,
   validPassword,
   json,
   failure,
@@ -27,10 +30,14 @@ import {
 } from '../../../server/security'
 import { complete, retrieve } from '../../../server/ai'
 
+const overview = async (state: Parameters<typeof dashboard>[0]) => ({
+  ...(await dashboard(state)),
+  ...(await accessView()),
+})
 export async function GET(req: NextRequest) {
-  if (!signedIn(req)) return json({ error: '로그인해 주세요.' }, 401)
   try {
-    return json(await dashboard((await read()).state))
+    if (!(await signedIn(req))) return json({ error: '로그인해 주세요.' }, 401)
+    return json(await overview((await read()).state))
   } catch (e) {
     return failure(e)
   }
@@ -93,17 +100,26 @@ export async function POST(req: NextRequest) {
     sameSite(req)
     const multipart =
       req.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'multipart/form-data'
-    if (multipart && !signedIn(req)) throw new Problem('로그인해 주세요.', 401)
+    if (multipart && !(await signedIn(req))) throw new Problem('로그인해 주세요.', 401)
     const body = await readInput(req, multipart ? max + 32000 : 8192, multipart)
     const field = (name: string) => (typeof body[name] === 'string' ? body[name].trim() : '')
     const action = field('action')
-    if (action === 'logout') return session(req, {}, false)
-    if (action === 'login') {
-      throttle(req, 'auth', 8, 300)
-      if (!validPassword(field('password'))) throw new Problem('비밀번호가 올바르지 않습니다.', 401)
-      return session(req, await dashboard((await read()).state), true)
+    if (action === 'logout') {
+      const id = ticketId(req)
+      if (id) await signOut(req, id)
+      return session(req, {}, null)
     }
-    if (!signedIn(req)) throw new Problem('로그인 시간이 만료되었습니다.', 401)
+    if (action === 'login') {
+      throttle(req, 'auth', 20, 60)
+      const ticket = newTicket()
+      await signIn(req, validPassword(field('password')), ticket)
+      return session(req, await overview((await read()).state), ticket)
+    }
+    if (!(await signedIn(req))) throw new Problem('로그인 시간이 만료되었습니다.', 401)
+    if (action === 'logoutAll') {
+      await signOutAll(req)
+      return session(req, {}, null)
+    }
     const { state, etag } = await read()
     const revision = field('revision')
     if (revision !== state.revision)
@@ -256,7 +272,7 @@ export async function POST(req: NextRequest) {
         }
       })
     if (garbage) await remove(garbage).catch(() => console.warn('Cleanup pending'))
-    return json(await dashboard(state))
+    return json(await overview(state))
   } catch (e) {
     return failure(e)
   }

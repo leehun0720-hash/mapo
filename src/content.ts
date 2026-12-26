@@ -1,4 +1,5 @@
 import type { Activity, Update, Task, Receipt } from './alerts'
+import type { AccessEvent } from './access'
 export const stages = ['확인 중', '추진 중', '완료', '보류']
 export const models = ['openai/gpt-4.1-mini', 'openai/gpt-4.1-nano', 'google/gemini-2.5-flash-lite']
 export type Entry = {
@@ -32,6 +33,8 @@ export type Dashboard = {
   cloud: boolean
   used: number
   today: string
+  access: AccessEvent[]
+  sessions: number
 }
 export type Answer = {
   answer: string

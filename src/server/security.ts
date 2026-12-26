@@ -1,6 +1,7 @@
 import { createHash, createHmac, timingSafeEqual, randomUUID } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { Problem } from './store'
+import { clientIp, sessionActive } from './access'
 const password = () => process.env.MAPOE_ADMIN_PASSWORD || ''
 const cookie = 'mapoe_v2_session'
 const lifetime = 6 * 3600
@@ -11,35 +12,46 @@ const signature = (s: string) =>
   createHmac('sha256', password())
     .update('mapoe-v2:' + s)
     .digest('base64url')
-export function signedIn(req: NextRequest) {
+// Returns the session id only when the cookie is intact and unexpired.
+export function ticketId(req: NextRequest) {
   const parts = (req.cookies.get(cookie)?.value || '').split('.')
-  if (parts.length !== 3) return false
+  if (parts.length !== 3) return ''
   const [exp, id, sig] = parts
   const now = Date.now()
-  return !!(
+  const intact =
     password().length >= 20 &&
     /^[0-9]{13}$/.test(exp) &&
     /^[0-9a-f-]{36}$/i.test(id) &&
     /^[A-Za-z0-9_-]{43}$/.test(sig) &&
     Number(exp) > now && Number(exp) <= now + lifetime * 1000 &&
     timingSafeEqual(digest(sig), digest(signature(exp + '.' + id)))
-  )
+  return intact ? id : ''
 }
+// Signed-out sessions are refused even if a copy of the cookie still exists.
+export async function signedIn(req: NextRequest) {
+  const id = ticketId(req)
+  return !!id && (await sessionActive(id))
+}
+export const newTicket = () => ({ id: randomUUID(), expires: Date.now() + lifetime * 1000 })
 export function json(data: unknown, status = 200) {
   return NextResponse.json(data, {
     status,
     headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' },
   })
 }
-export function session(req: NextRequest, data: unknown, login: boolean) {
+export function session(
+  req: NextRequest,
+  data: unknown,
+  ticket: ReturnType<typeof newTicket> | null,
+) {
   const response = json(data)
-  const token = Date.now() + lifetime * 1000 + '.' + randomUUID()
-  response.cookies.set(cookie, login ? token + '.' + signature(token) : '', {
+  const token = ticket ? ticket.expires + '.' + ticket.id : ''
+  response.cookies.set(cookie, token && token + '.' + signature(token), {
     httpOnly: true,
     secure: !!process.env.VERCEL || req.nextUrl.protocol === 'https:',
     sameSite: 'strict',
     path: '/api',
-    maxAge: login ? lifetime : 0,
+    maxAge: ticket ? lifetime : 0,
   })
   return response
 }
@@ -83,12 +95,7 @@ export async function readInput(req: NextRequest, maxBytes: number, multipart = 
 }
 const counters = new Map<string, { until: number; count: number }>()
 export function throttle(req: NextRequest, group: string, max: number, secs: number) {
-  const id =
-    group +
-    ':' +
-    (process.env.VERCEL
-      ? req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for')?.split(',')[0]
-      : 'local')
+  const id = group + ':' + clientIp(req)
   const now = Date.now()
   if (counters.size >= 3000) {
     for (const [key, r] of counters) if (r.until < now) counters.delete(key)

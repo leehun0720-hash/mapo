@@ -1,5 +1,6 @@
 'use client'
 import { Office, Publisher } from './Office'
+import { Access } from './Access'
 import Link from 'next/link'
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -14,10 +15,11 @@ import {
   PanelsTopLeft,
   Settings2,
   Plus,
+  ShieldCheck,
 } from 'lucide-react'
 import { data } from '../../model'
 import { stages, type Dashboard, type Entry, models, fileUrl, statusOf } from '../../content'
-type Section = 'overview' | 'alerts' | 'settings' | 'popup' | 'post' | 'pledge'
+type Section = 'overview' | 'alerts' | 'settings' | 'popup' | 'post' | 'pledge' | 'access'
 const tabs = [
   { id: 'overview', label: '업무 현황', icon: LayoutDashboard },
   { id: 'alerts', label: '의안 알림', icon: BellRing },
@@ -25,6 +27,7 @@ const tabs = [
   { id: 'settings', label: 'AI · API 설정', icon: KeyRound },
   { id: 'popup', label: '팝업', icon: PanelsTopLeft },
   { id: 'post', label: '게시물', icon: Newspaper },
+  { id: 'access', label: '접속 기록', icon: ShieldCheck },
 ] as const
 export function Admin() {
   const [state, set] = useState<Dashboard | null>(null)
@@ -189,6 +192,8 @@ export function Admin() {
             <Office state={state} busy={busy} run={request} go={select} />
           ) : tab === 'alerts' ? (
             <Publisher key={state.revision} state={state} busy={busy} run={request} />
+          ) : tab === 'access' ? (
+            <Access state={state} busy={busy} run={request} />
           ) : tab === 'settings' ? (
             <div className="editGrid">
               <form

@@ -148,7 +148,7 @@ export async function dashboard({
   entries,
   settings,
   secret,
-}: State): Promise<Dashboard> {
+}: State): Promise<Omit<Dashboard, 'access' | 'sessions'>> {
   const receipt = updates.length
     ? await loadFile('receipt-' + updates[0].seq + '.json').catch(() => null)
     : null
